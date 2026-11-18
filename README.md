@@ -17,15 +17,23 @@
 
 **选择一个 JS 脚本**，脚本已经包含基础配置。
 
-- [Windows 桌面版](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/flclash-single.js)
-- [Android 省电版](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/flclash-mobile.js)
+- **Windows 桌面版**\
+  `https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/flclash-single.js`
+- **Android 省电版**\
+  `https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/flclash-mobile.js`
 
 1. 导入机场订阅，确认原订阅可用。保存一份现有的扩展设置，方便恢复。
 2. 在 FlClash 的脚本管理页选择 **＋ → 从 URL 导入**，复制上面的脚本链接。也可下载 JS 后从本地导入。
 3. 打开订阅的 **扩展**，选择 **脚本** 模式，并选中刚导入的脚本。
 4. 首次使用先同步完整 GeoSite，再点 **立即应用**。切到规则模式，看到 `AI`、`Streaming`、`Manual` 等分组后，就可以选各组使用的出口。
 
-**GeoSite 缺分类时**，例如报 `list unext not found in GEOSITE.dat`，打开 **工具 → 资源 → 地理资源 → GEOSITE**，将下载地址设为 [MetaCubeX 完整 GeoSite 包](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat)。保存后长按该项选 **同步**，等更新完成再应用订阅。精简包缺少部分分流需要的分类。GeoSite、机场订阅和脚本是三项独立更新。 [FlClash v0.9.3 资源页源码](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/lib/views/resources.dart#L507-L565)
+**GeoSite 缺分类时**，例如报 `list unext not found in GEOSITE.dat`，打开 **工具 → 资源 → 地理资源 → GEOSITE**，将下载地址改为下面的 MetaCubeX 完整 GeoSite 包。
+
+`https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat`
+
+保存后长按该项选 **同步**，等更新完成再应用订阅。精简包缺少部分分流需要的分类。GeoSite、机场订阅和脚本是三项独立更新。
+
+FlClash v0.9.3 资源页源码 `https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/lib/views/resources.dart#L507-L565`
 
 <details>
 <summary>桌面版与手机版的设置差异</summary>
@@ -41,19 +49,33 @@
 
 两版的分流规则和默认出口相同。手机版主要靠降低测速和更新频率减少后台工作，实际续航取决于设备和网络。启动时仍会做首次测速。
 
-FlClash v0.9.3 由客户端管理地理数据地址、自动更新周期、进程识别和保活。统一延迟、TCP 并发和地理数据加载器可被客户端选中的覆写项覆盖。切换脚本后，可在最终配置里核对这些值。 [FlClash 最终配置生成](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/lib/common/task.dart#L189-L280)
+FlClash v0.9.3 由客户端管理地理数据地址、自动更新周期、进程识别和保活。统一延迟、TCP 并发和地理数据加载器可被客户端选中的覆写项覆盖。切换脚本后，可在最终配置里核对这些值。
 
-Windows 的 TUN 默认 `any:53` 已匹配进入 TUN 的 TCP 和 UDP 53 请求。Android 用独立的 VPN DNS 接管设置，实际效果需结合设备流量核对。DoH、DoT 及绕过 TUN 的流量在这个端口接管范围之外。 [TCP/UDP 匹配](https://github.com/chen08209/Clash.Meta/blob/024245dc72bc92f48237f865119afe0cd53ac9e6/listener/sing_tun/dns.go#L21-L40) · [Android VPN 路径](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/core/tun/tun.go#L64-L98)
+FlClash 最终配置生成源码 `https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/lib/common/task.dart#L189-L280`
+
+Windows 的 TUN 默认 `any:53` 已匹配进入 TUN 的 TCP 和 UDP 53 请求。Android 用独立的 VPN DNS 接管设置，实际效果需结合设备流量核对。DoH、DoT 及绕过 TUN 的流量在这个端口接管范围之外。
+
+- TCP/UDP 匹配源码 `https://github.com/chen08209/Clash.Meta/blob/024245dc72bc92f48237f865119afe0cd53ac9e6/listener/sing_tun/dns.go#L21-L40`
+- Android VPN 路径源码 `https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/core/tun/tun.go#L64-L98`
 
 </details>
 
 ## Clash Verge Rev（未做客户端实测）
 
-**尚未在 Clash Verge Rev 客户端中验证导入、应用配置或实际联网。** 目前只对照 v2.5.10 的源码核对了扩展顺序，并用 Mihomo 校验了样例配置。 [v2.5.10 发布说明](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.10)
+**尚未在 Clash Verge Rev 客户端中验证导入、应用配置或实际联网。** 目前只对照 v2.5.10 的源码核对了扩展顺序，并用 Mihomo 校验了样例配置。
 
-按官方流程试用时，右键 **订阅** 里的目标卡片，将 [配套 YAML](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/clash-overrides-merge.yaml) 粘贴到 **扩展配置**，将 [通用 JS](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/clash-overrides.js) 粘贴到同一订阅的 **扩展脚本**。保存后重新应用，检查新分组是否出现。客户端会先合并 YAML，再执行 JS。 [官方扩展说明](https://www.clashverge.dev/guide/extend.html)
+v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.10`
 
-应用设置仍管理端口、模式、全局 IPv6、统一延迟和客户端接管的 TUN 项。原订阅如果有自己的内网 DNS 或 Fake-IP 例外，先备份，并把需要保留的条目合并进配套 YAML 的对应字段。Verge 会整项替换 YAML 里写出的 DNS 子字段，例如 `nameserver-policy` 和 `fake-ip-filter`。 [配置优先级和合并规则](https://www.clashverge.dev/guide/extend.html)
+试用时先下载下面两个文件。右键 **订阅** 里的目标卡片，把 YAML 的内容粘贴到 **扩展配置**，把 JS 的内容粘贴到同一订阅的 **扩展脚本**。保存后重新应用，检查新分组是否出现。客户端会先合并 YAML，再执行 JS。
+
+- **配套 YAML**\
+  `https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/clash-overrides-merge.yaml`
+- **通用 JS**\
+  `https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/clash-overrides.js`
+
+应用设置仍管理端口、模式、全局 IPv6、统一延迟和客户端接管的 TUN 项。原订阅如果有自己的内网 DNS 或 Fake-IP 例外，先备份，并把需要保留的条目合并进配套 YAML 的对应字段。Verge 会整项替换 YAML 里写出的 DNS 子字段，例如 `nameserver-policy` 和 `fake-ip-filter`。
+
+官方扩展说明（含配置优先级和合并规则） `https://www.clashverge.dev/guide/extend.html`
 
 ## 流量默认走哪里？
 
@@ -78,12 +100,21 @@ Windows 的 TUN 默认 `any:53` 已匹配进入 TUN 的 TCP 和 UDP 53 请求。
 - **分组没出现**。确认绑定到了正在使用的订阅，检查订阅是否由 `proxy-providers` 提供节点。应用时报重名或链式代理错误时，按错误信息处理节点重名或旧分组引用。
 - **想恢复原订阅**。在 FlClash 解绑当前脚本，或在 Clash Verge Rev 恢复该订阅的扩展备份，然后重新应用并检查出口选择。
 - **自定义直连或代理**。在 JS 顶部的 `CUSTOM_DIRECT_DOMAINS` 或 `CUSTOM_PROXY_DOMAINS` 填写域名后缀，比如 `example.com`。只填写域名。更具体的后缀优先，相同后缀同时填写时代理优先。内网域名也应保留对应的内网 DNS。
-- **图标和节点名字**。图标从仓库加载，缓存失效或图片不可用时客户端可能只显示首字母。TW 组与台湾节点旗帜显示为中国国旗，地区仍归入 TW。 [图标来源与许可](icons/README.md)
+- **图标和节点名字**。图标从仓库加载，缓存失效或图片不可用时客户端可能只显示首字母。TW 组与台湾节点旗帜显示为中国国旗，地区仍归入 TW。图标来源与许可见 `icons/README.md`。
 
 <details>
 <summary>规则来源与维护检查</summary>
 
-规则集来自 [blackmatrix7](https://github.com/blackmatrix7/ios_rule_script)、[MetaCubeX](https://github.com/MetaCubeX/meta-rules-dat)、[Hawaiine](https://github.com/Hawaiine/mihomo-rules/blob/main/ruleset/mora/mora.yaml)、[liandu2024](https://github.com/liandu2024/clash/blob/main/list/Crunchyroll.list)、[Sukka](https://ruleset.skk.moe/Clash/domainset/game-download.txt) 和 [caserangle](https://github.com/caserangle/clash-rule)。Global 与 Apple 的域名名单、其余规则分别下载，维护时用同一上游提交核对两份名单合起来是否完整。运行时两份文件各自更新。
+上游规则集
+
+- blackmatrix7 `https://github.com/blackmatrix7/ios_rule_script`
+- MetaCubeX `https://github.com/MetaCubeX/meta-rules-dat`
+- Hawaiine `https://github.com/Hawaiine/mihomo-rules/blob/main/ruleset/mora/mora.yaml`
+- liandu2024 `https://github.com/liandu2024/clash/blob/main/list/Crunchyroll.list`
+- Sukka `https://ruleset.skk.moe/Clash/domainset/game-download.txt`
+- caserangle `https://github.com/caserangle/clash-rule`
+
+Global 与 Apple 的域名名单、其余规则分别下载，维护时用同一上游提交核对两份名单合起来是否完整。运行时两份文件各自更新。
 
 改动通用 JS、配套 YAML 或桌面/手机版参数后，先从仓库根目录执行 `python scripts/build_flclash.py` 生成单文件，再运行以下检查。Python 检查依赖 PyYAML。
 
@@ -94,6 +125,6 @@ python scripts/build_flclash.py --check
 python scripts/check_rule_scope.py --snapshot tests/fixtures
 ```
 
-`MIHOMO_BIN` 可指向本地 Mihomo 可执行文件，用于额外的回环测试。核对最新上游名单时，可用 `python scripts/check_rule_scope.py --commit <blackmatrix7完整提交SHA>`。离线规则快照来源见 [reviewed-sources.json](tests/fixtures/reviewed-sources.json)。
+`MIHOMO_BIN` 可指向本地 Mihomo 可执行文件，用于额外的回环测试。核对最新上游名单时，可用 `python scripts/check_rule_scope.py --commit <blackmatrix7完整提交SHA>`。离线规则快照来源见 `tests/fixtures/reviewed-sources.json`。
 
 </details>
