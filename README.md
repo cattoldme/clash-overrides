@@ -2,18 +2,9 @@
 
 给已有的机场订阅加上按应用分流、地区选节点和国内直连。**主要支持 FlClash（Windows / Android）**。另提供 Clash Verge Rev 配套文件，尚未做客户端实测。
 
-## 我的订阅能用吗？
-
-兼容性取决于订阅怎么提供节点。
-
-| 订阅格式 | 脚本的处理方式 |
-| --- | --- |
-| 节点直接列在 `proxies:` 下 | 重建策略组、规则集和分流规则。保留节点的协议、地址、端口和凭据。 |
-| 有非空的 `proxy-providers:`，包括同时有 `proxies:` 的订阅 | JS 跳过分流重建。Clash Verge Rev 中如果另加了配套 YAML，YAML 仍会生效。 |
-
-地区组按节点名称中的地区名、缩写或旗帜归类。能认出香港、日本、新加坡、美国、台湾就生成对应的 HK、JP、SG、US、TW 组，其余有效节点放进 `Manual`。订阅里的节点和线路仍由机场提供。
-
 ## FlClash
+
+官方仓库 `https://github.com/chen08209/FlClash`
 
 **选择一个 JS 脚本**，脚本已经包含基础配置。
 
@@ -62,6 +53,8 @@ Windows 的 TUN 默认 `any:53` 已匹配进入 TUN 的 TCP 和 UDP 53 请求。
 
 ## Clash Verge Rev（未做客户端实测）
 
+官方仓库 `https://github.com/clash-verge-rev/clash-verge-rev`
+
 **尚未在 Clash Verge Rev 客户端中验证导入、应用配置或实际联网。** 目前只对照 v2.5.10 的源码核对了扩展顺序，并用 Mihomo 校验了样例配置。
 
 v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/v2.5.10`
@@ -77,9 +70,9 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 
 官方扩展说明（含配置优先级和合并规则） `https://www.clashverge.dev/guide/extend.html`
 
-## 流量默认走哪里？
+## 分流规则
 
-桌面版和手机版使用同一套分流。规则模式下，按下面的表格从上往下检查，先命中的可用规则优先。`DIRECT` 表示直连，`AI → Proxies` 表示进入 `AI` 分组，初始跟随总代理。域名是上游名单里的例子，完整名单会随上游更新。上游规则的下载地址可在下方展开复制。
+桌面版和手机版使用同一套分流。规则模式下，按下面的表格从上往下检查，先命中的可用规则优先。`DIRECT` 表示直连，`AI → Proxies` 表示进入 `AI` 分组，初始跟随总代理。域名是上游名单里的例子，完整名单会随上游更新。上游规则的下载地址见文末「规则来源」。
 
 ### 内网和自定义规则
 
@@ -175,8 +168,33 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 `Auto` 按测速结果选节点，`Fallback` 按顺序选择第一个可用节点。`Manual` 只列出五个地区组以外的节点，列表为空时用 `REJECT` 占位。客户端之前保存的选择可能优先于初始设置。测速反映节点到测试地址的连通性，地区播放要用实际账号和线路验证。
 
 
+## QA
+
+- **怎么更新脚本？** FlClash 用脚本菜单里的 **同步**。Clash Verge Rev 重新获取同一版本的 YAML 和 JS，更新两个扩展。规则集则由客户端按周期从上游下载。
+- **为什么没看到分组？** 确认绑定到了正在使用的订阅，检查订阅是否由 `proxy-providers` 提供节点。应用时报重名或链式代理错误时，按错误信息处理节点重名或旧分组引用。
+- **怎么恢复原订阅？** 在 FlClash 解绑当前脚本，或在 Clash Verge Rev 恢复该订阅的扩展备份，然后重新应用并检查出口选择。
+- **怎么自定义直连或代理？** 在 JS 顶部的 `CUSTOM_DIRECT_DOMAINS` 或 `CUSTOM_PROXY_DOMAINS` 填写域名后缀，比如 `example.com`。只填写域名。更具体的后缀优先，相同后缀同时填写时代理优先。内网域名也应保留对应的内网 DNS。
+- **图标和节点旗帜是怎么显示的？** 图标从仓库加载，缓存失效或图片不可用时客户端可能只显示首字母。TW 组与台湾节点旗帜显示为中国国旗，地区仍归入 TW。图标来源与许可见 `icons/README.md`。
+
 <details>
-<summary>规则来源与完整地址</summary>
+<summary>维护检查</summary>
+
+Global 与 Apple 的域名名单、其余规则分别下载，维护时用同一上游提交核对两份名单合起来是否完整。运行时两份文件各自更新。
+
+改动通用 JS、配套 YAML 或桌面/手机版参数后，先从仓库根目录执行 `python scripts/build_flclash.py` 生成单文件，再运行以下检查。Python 检查依赖 PyYAML。
+
+```sh
+node --test tests/*.test.cjs
+python -m unittest discover -s tests -p 'test_*.py'
+python scripts/build_flclash.py --check
+python scripts/check_rule_scope.py --snapshot tests/fixtures
+```
+
+`MIHOMO_BIN` 可指向本地 Mihomo 可执行文件，用于额外的回环测试。核对最新上游名单时，可用 `python scripts/check_rule_scope.py --commit <blackmatrix7完整提交SHA>`。离线规则快照来源见 `tests/fixtures/reviewed-sources.json`。
+
+</details>
+
+## 规则来源
 
 感谢维护这些名单的作者和社区。脚本使用原始规则集，GeoSite 分类则由客户端实际加载的 `geosite.dat` 匹配。表中的 GeoSite YAML 便于查看该分类下的常见域名。
 
@@ -242,31 +260,3 @@ MetaCubeX 的仓库记录了汇编所用的社区项目，包括 v2fly 的域名
 | MetaCubeX GeoIP | `geoip.metadb` | `https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb` |
 | MetaCubeX GeoIP | `geoip.dat` | `https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat` |
 | Mihomo 内核 | `GEOIP,lan` | `https://raw.githubusercontent.com/MetaCubeX/mihomo/Meta/rules/common/geoip.go` |
-
-</details>
-
-## 更新和排查
-
-- **更新脚本**。FlClash 用脚本菜单里的 **同步**。Clash Verge Rev 重新获取同一版本的 YAML 和 JS，更新两个扩展。规则集则由客户端按周期从上游下载。
-- **分组没出现**。确认绑定到了正在使用的订阅，检查订阅是否由 `proxy-providers` 提供节点。应用时报重名或链式代理错误时，按错误信息处理节点重名或旧分组引用。
-- **想恢复原订阅**。在 FlClash 解绑当前脚本，或在 Clash Verge Rev 恢复该订阅的扩展备份，然后重新应用并检查出口选择。
-- **自定义直连或代理**。在 JS 顶部的 `CUSTOM_DIRECT_DOMAINS` 或 `CUSTOM_PROXY_DOMAINS` 填写域名后缀，比如 `example.com`。只填写域名。更具体的后缀优先，相同后缀同时填写时代理优先。内网域名也应保留对应的内网 DNS。
-- **图标和节点名字**。图标从仓库加载，缓存失效或图片不可用时客户端可能只显示首字母。TW 组与台湾节点旗帜显示为中国国旗，地区仍归入 TW。图标来源与许可见 `icons/README.md`。
-
-<details>
-<summary>维护检查</summary>
-
-Global 与 Apple 的域名名单、其余规则分别下载，维护时用同一上游提交核对两份名单合起来是否完整。运行时两份文件各自更新。
-
-改动通用 JS、配套 YAML 或桌面/手机版参数后，先从仓库根目录执行 `python scripts/build_flclash.py` 生成单文件，再运行以下检查。Python 检查依赖 PyYAML。
-
-```sh
-node --test tests/*.test.cjs
-python -m unittest discover -s tests -p 'test_*.py'
-python scripts/build_flclash.py --check
-python scripts/check_rule_scope.py --snapshot tests/fixtures
-```
-
-`MIHOMO_BIN` 可指向本地 Mihomo 可执行文件，用于额外的回环测试。核对最新上游名单时，可用 `python scripts/check_rule_scope.py --commit <blackmatrix7完整提交SHA>`。离线规则快照来源见 `tests/fixtures/reviewed-sources.json`。
-
-</details>
