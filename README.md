@@ -29,41 +29,54 @@ https://raw.githubusercontent.com/cattoldme/clash-overrides/main/flclash-mobile.
 1. 先导入并启用自己的机场订阅，备份原有扩展和覆写设置。
 2. 在 FlClash 的脚本管理页点“＋”，选择“从 URL 导入”，粘贴上面的地址。
 3. 在要使用的机场配置的“扩展脚本”中选中该脚本。仅下载脚本而不绑定到配置不会生效。
-4. 重新应用配置，使用规则模式。检查 AI、TikTok、Spotify、Steam 等分组、35 个基础规则集和 DNS 是否加载正确，再按自己的节点选择出口。
-5. 后续需要获取新版时，在该远程脚本菜单选择“同步”。不要将其当作机场订阅 URL，也不要将外部规则集自动更新等同于脚本定时同步。
+4. 首次应用前，按下方步骤确认客户端已同步完整 GeoSite 数据。
+5. 重新应用配置，使用规则模式。检查 AI、TikTok、Spotify、Steam 等分组、35 个基础规则集和 DNS 是否加载正确，再按自己的节点选择出口。
+6. 后续需要获取新版时，在该远程脚本菜单选择“同步”。不要将其当作机场订阅 URL，也不要将外部规则集自动更新等同于脚本定时同步。
 
 菜单名称会因版本和平台不同而略有差异；没有 URL 导入入口时，可以下载同一 JS，在脚本编辑器中粘贴并绑定。
 
 脚本通过 `main(config)` 合入基础配置并生成分流。它保留节点、hosts、原有具体域名 DNS 策略和 Fake-IP 过滤项；已有 whitelist/rule 过滤模式不会被改为 blacklist。DNS 基础设置按配套 YAML 启用。没有节点、provider-only 或混合 provider 的输入仍按原通用版行为跳过。
 
-兼容核对基准为 [FlClash v0.9.1](https://github.com/chen08209/FlClash/releases/tag/v0.9.1)。该版在脚本执行后会回写统一延迟、TCP 并发、进程识别、地理数据来源/更新及保活参数。**仅切换脚本不能保证这些设置随之切换**，请同时在客户端设置中选择下表对应值，并检查最终配置预览。
+**首次应用与 GeoSite 报错恢复**
+
+如果出现 `list unext not found in GEOSITE.dat` 或类似报错，请到 **工具 → 资源 → 地理资源 → GEOSITE**。点击该项核对下载地址，使用下方完整包。保存后长按 **GEOSITE → 同步**，等更新完成，再回到订阅的扩展页面点 **立即应用**。修改地址或同步脚本后，仍需单独更新这份本地数据库。[资源页源码](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/lib/views/resources.dart#L507-L565)
+
+```text
+https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat
+```
+
+精简包 `geosite-lite.dat` 缺少 `unext`、`google-gemini`、`anthropic`、`xai` 等分类，同一份配置在精简包上会因缺分类而无法加载。完整包也应保持更新。若已有可用的配置，可以先用它联网同步资源，再切回此脚本。[完整包发布页](https://github.com/MetaCubeX/meta-rules-dat/releases/tag/latest)
+
+兼容性已对照 FlClash v0.9.3 及其内置核心源码核查。该版在脚本运行后仍使用客户端的进程识别、地理数据下载地址、更新周期和保活设置。统一延迟、TCP 并发、地理数据加载器只有在客户端选中相应覆写项时才覆盖脚本值。检查最终配置预览，确认桌面版和手机版实际用了对应设置。[FlClash v0.9.3](https://github.com/chen08209/FlClash/releases/tag/v0.9.3) · [最终配置生成](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/lib/common/task.dart#L189-L280)
 
 | 设置 | Windows 桌面版 | Android 省电版 | 生效位置 |
 | --- | --- | --- | --- |
 | Auto / Fallback 测速周期 | 300 秒 | 900 秒 | 脚本 |
 | 地区测速周期 | 600 秒 | 600 秒 | 脚本 |
-| 统一延迟 `unified-delay` | true | false | 客户端需同步 |
+| 统一延迟 `unified-delay` | true | false | 脚本，可被客户端覆写 |
 | 普通规则集更新 | 24 小时 | 48 小时 | 脚本 |
 | 游戏下载规则集更新 | 12 小时 | 24 小时 | 脚本 |
 | 地理数据自动更新 | true，24 小时 | true，72 小时 | 客户端需同步 |
-| 地理数据来源 / 加载 | 完整 MetaCubeX / memconservative | 同左 | 客户端需同步 |
-| TCP 并发 / 进程识别 | true / strict | 同左 | 客户端需同步 |
+| 地理数据来源 | 完整 MetaCubeX | 同左 | 客户端资源页 |
+| 地理数据加载器 `geodata-loader` | memconservative | 同左 | 脚本，可被客户端覆写 |
+| TCP 并发 `tcp-concurrent` | true | 同左 | 脚本，可被客户端覆写 |
+| 进程识别 `find-process-mode` | 客户端管理 | 同左 | FlClash 的进程识别开关对应 `always` / `off` |
 
 两版业务规则、分组选项和默认出口相同；手机版保留 Fallback、地区自动组、DNS 容错和 Fake-IP 映射持久化。自动组使用预期 HTTP 204、5000ms 超时、最大失败次数 5，容差仍为 Auto 80ms / 地区 50ms。测速只判断测试地址可达，不保证服务解锁。
 
-`lazy: true` 不会阻止启动首次测速；手机关闭统一延迟可减少第二次 HEAD 请求，延长 Auto 周期会让部分静默故障更晚被发现。延长更新周期会牺牲名单新鲜度，也不保证只在 Wi-Fi 或充电时更新。实际续航需实机对照，不承诺省电比例。本次核对的 Mihomo v1.19.32 Android 实现已禁用 TCP keepalive，不能把单独延长其间隔算作省电收益；FlClash 实际核心仍需核对。
+`lazy: true` 不会阻止启动首次测速。手机关闭统一延迟可减少第二次 HEAD 请求，延长 Auto 周期则会让部分静默故障更晚被发现。延长更新周期会牺牲名单新鲜度，也不保证只在 Wi-Fi 或充电时更新。实际续航需实机对照。FlClash v0.9.3 的 Android 内核已禁用 TCP keepalive。[内核保活实现](https://github.com/chen08209/Clash.Meta/blob/024245dc72bc92f48237f865119afe0cd53ac9e6/component/keepalive/tcp_keepalive.go#L33-L38)
 
 **TUN DNS 接管：Windows 与 Android 分别核对。**
 
-以下按 FlClash v0.9.2 及其固定核心实现核对：
+以下按 FlClash v0.9.3 及其固定核心实现核对。
 
 - Windows：核心解析 `dns-hijack` 时只保留地址和端口，TCP、UDP 使用同一匹配判断。单项 `any:53` 已匹配进入 TUN 的 TCP/UDP 53 请求，额外添加 `tcp://any:53` 不是必要条件。脚本现有两项仍兼容，但不会增加协议覆盖。
-- v0.9.2 生成配置时默认把该字段设为 `any:53`；需要自定义接管目标时才显式选择该字段覆写。预览只剩这一项，不代表 TCP DNS 没有接管。
+- FlClash 生成配置时默认把该字段设为 `any:53`。需要自定义接管目标时，可显式选择该字段覆写。
 - Android：VPN 通过独立的 DNS 接管开关与参数构造 TUN 接管列表。不能仅凭配置预览中 `tun.dns-hijack` 的内容判断实际 VPN 接管；应结合客户端 VPN 设置和实际流量验证。
 
 UDP/TCP 53 接管不包含 DoH/DoT，也不涵盖未进入 TUN/VPN 的流量。Windows 内网 DNS、Android 私人 DNS及 VPN 分应用绕过存在接管边界，不能据此声称全面防 DNS 泄漏。端口、全局 IPv6、TUN 开关仍按自己的客户端设置；Android DNS 监听地址可能由安全模式调整。让 AI/内网 DNS 策略及 Fake-IP 兼容项在最终配置中保留，并核对上表中的统一延迟和地理数据更新周期。
 
-依据：[v0.9.2 最终配置生成](https://github.com/chen08209/FlClash/blob/7fd417fb9a9a277c6a9339a8ac87f907df7c25f7/lib/common/task.dart#L211-L228)、[核心接管地址解析](https://github.com/chen08209/Clash.Meta/blob/c5062921054902b25215a6a933e72ccd714c9bfa/listener/sing_tun/server.go#L283-L295)、[TCP/UDP 共用匹配](https://github.com/chen08209/Clash.Meta/blob/c5062921054902b25215a6a933e72ccd714c9bfa/listener/sing_tun/dns.go#L21-L40)、[Android VPN DNS 参数](https://github.com/chen08209/FlClash/blob/7fd417fb9a9a277c6a9339a8ac87f907df7c25f7/android/service/src/main/java/com/follow/clash/service/VpnService.kt#L77-L89)、[Android TUN 构造](https://github.com/chen08209/FlClash/blob/7fd417fb9a9a277c6a9339a8ac87f907df7c25f7/core/tun/tun.go#L62-L95)。
+依据见 [v0.9.3 最终配置生成](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/lib/common/task.dart#L212-L228)、[核心接管地址解析](https://github.com/chen08209/Clash.Meta/blob/024245dc72bc92f48237f865119afe0cd53ac9e6/listener/sing_tun/server.go#L283-L295)、[TCP/UDP 共用匹配](https://github.com/chen08209/Clash.Meta/blob/024245dc72bc92f48237f865119afe0cd53ac9e6/listener/sing_tun/dns.go#L21-L40)、[Android VPN DNS 参数](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/android/service/src/main/java/com/follow/clash/service/VpnService.kt#L77-L89)和 [Android TUN 构造](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/core/tun/tun.go#L64-L98)。
 
 两版从同一源码生成，并有分流等价及隔离内核回归；尚未在 FlClash Android/Windows 客户端完成本批变更的实际联网和续航验收。其他设备需验证自己的节点、最终 DNS 和常用应用。
 
