@@ -79,20 +79,171 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 
 ## 流量默认走哪里？
 
-| 流量 | 默认出口 |
+桌面版和手机版使用同一套分流。规则模式下，按下面的表格从上往下检查，先命中的可用规则优先。`DIRECT` 表示直连，`AI → Proxies` 表示进入 `AI` 分组，初始跟随总代理。域名是上游名单里的例子，完整名单会随上游更新。上游规则的下载地址可在下方展开复制。
+
+### 内网和自定义规则
+
+| 流量 | 匹配内容 | 出口 | 规则来源 |
+| --- | --- | --- | --- |
+| 已知的本地、内网和特殊 IP | IPv4：`127.0.0.0/8`、`10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16`、`100.64.0.0/10`、`169.254.0.0/16`、`224.0.0.0/4`、`255.255.255.255/32`。<br>IPv6：`::1/128`、`fc00::/7`、`fe80::/10`、`ff00::/8`。 | `DIRECT` | 本项目的固定 IP 范围 |
+| 常见内网域名 | `localhost`、`lan`、`local`、`home.arpa`、`internal`、`localdomain` 及其子域名 | `DIRECT` | 本项目的 `LAN_DOMAINS` |
+| 其他本地域名 | GeoSite 的本地域名分类，例如 `router.asus.com` | `DIRECT` | MetaCubeX GeoSite · `private` |
+| 用户自定义域名 | 脚本顶部填写的域名及其子域名。更具体的后缀优先，相同后缀同时填写时代理优先。 | `DIRECT` 或 `Proxies` | 本项目的 `CUSTOM_DIRECT_DOMAINS`、`CUSTOM_PROXY_DOMAINS`，初始为空 |
+
+### 地区限定服务
+
+这些规则直接指向地区分组。订阅没有对应地区的节点时，自动改走 `Proxies`。日本有 10 项服务，Hulu 日版接口另有一条优先匹配的例外。
+
+| 地区与服务 | 匹配内容 | 出口 | 规则来源 |
+| --- | --- | --- | --- |
+| 日本 · Hulu 日版接口例外 | `prod.hjholdings.tv` 及其子域名。美版名单也收录了这个后缀，因此在美版前先分到日本。 | `JP` | 本项目的优先规则，依据 blackmatrix7 · `HuluUSA` 的重叠条目 |
+| 日本 · ABEMA | `abema.tv`、`abema.io`、`abematv.akamaized.net`。上游也收录 `ameblo.jp` 和 `winticket.jp`。 | `JP` | blackmatrix7 · `Abema` |
+| 日本 · DMM | `dmm.com`、`dmm.co.jp`、`dmmapis.com`，以及名单中的固定 IP | `JP` | blackmatrix7 · `DMM` |
+| 日本 · Hulu 日版 | `hulu.jp`、`happyon.jp`、`hjholdings.jp` | `JP` | blackmatrix7 · `HuluJP` |
+| 日本 · Niconico（ニコニコ） | `nicovideo.jp`、`nicoseiga.jp`、`nicomanga.jp` | `JP` | blackmatrix7 · `Niconico` |
+| 日本 · TVer | `tver.jp`、`tver.co.jp`、`dogatch.jp` | `JP` | blackmatrix7 · `TVer` |
+| 日本 · U-NEXT | `unext.jp`、`unext.co.jp`、`nxtv.jp` | `JP` | MetaCubeX GeoSite · `unext` |
+| 日本 · radiko | `radiko.jp`、`radiko-cf.com`、`smartstream.ne.jp` | `JP` | MetaCubeX GeoSite · `radiko` |
+| 日本 · NHK | `nhk.jp`、`nhk.or.jp`、`nhkworld.jp` | `JP` | MetaCubeX GeoSite · `nhk` |
+| 日本 · DLsite | `dlsite.com`、`dlsite.jp`、`ci-en.net`、`chobit.cc` | `JP` | MetaCubeX GeoSite · `dlsite` |
+| 日本 · mora 音乐商店 | `mora.jp` 及其子域名 | `JP` | Hawaiine · `mora.yaml` |
+| 美国 · Hulu 美版 | `hulu.com`、`huluim.com`、`hulu.playback.edge.bamgrid.com`，以及名单里的 Android 进程名 `com.hulu.plus` | `US` | blackmatrix7 · `HuluUSA` |
+| 美国 · Peacock | `peacocktv.com` 及其子域名 | `US` | blackmatrix7 · `Peacock` |
+| 美国 · Pandora | `pandora.com`、`p-cdn.us` | `US` | blackmatrix7 · `Pandora` |
+| 香港 · myTV SUPER | `mytvsuper.com` 及其子域名 | `HK` | MetaCubeX 规则集 · `mytvsuper` |
+
+### 应用、流媒体和游戏下载
+
+| 流量 | 匹配内容 | 初始出口 | 规则来源 |
+| --- | --- | --- | --- |
+| Steam 商店和社区网页 | `store.steampowered.com`、`steamcommunity.com`、`images.steamusercontent.com` 等。另匹配含 `steamcloud` 的域名、完整域名 `steamstore-a.akamaihd.net` 和 `steamcommunity-a.akamaihd.net`，以及 `steam-chat.com` 和其子域名。这些网页规则先于下载直连。 | `Steam → Proxies` | caserangle · `steamstore.yaml`，加上本项目的四条网页补充规则 |
+| Steam 中国及已知下载地址 | `steamchina.com`、`dl.steam.clngaa.com`、`steamcontent.com` 等。前一行的网页例外优先。 | `DIRECT` | blackmatrix7 · `SteamCN` |
+| 游戏下载 CDN | Steam、Epic、暴雪等下载域名，例如 `steampipe.akamaized.net`、`download.epicgames.com`、`cdn.blizzard.com` | `DIRECT` | Sukka · `game-download.txt` |
+| ChatGPT / OpenAI | `chatgpt.com`、`openai.com`、`oaistatic.com` | `AI → Proxies` | MetaCubeX GeoSite · `openai` |
+| Gemini、AI Studio 和 NotebookLM | `gemini.google.com`、`aistudio.google.com`、`notebooklm.google.com` | `AI → Proxies` | MetaCubeX GeoSite · `google-gemini` |
+| Claude / Anthropic | `claude.ai`、`claude.com`、`anthropic.com` | `AI → Proxies` | MetaCubeX GeoSite · `anthropic` |
+| Grok / xAI | `grok.com`、`x.ai` | `AI → Proxies` | MetaCubeX GeoSite · `xai` |
+| Microsoft 国内服务 | 微软分类里带国内标记的条目，例如 `windowsupdate.com` | `DIRECT` | MetaCubeX GeoSite · `microsoft@cn` |
+| Apple 国内服务 | `apps.apple.com`、`appldnld.apple.com`、`cdn-cn1.apple-mapkit.com` 等国内可用条目 | `DIRECT` | MetaCubeX GeoSite · `apple-cn` |
+| 国内游戏服务 | `leagueoflegends.cn`、`nintendoswitch.cn`、`xboxlive.cn` 等标记为国内的游戏条目 | `DIRECT` | MetaCubeX GeoSite · `category-games@cn` |
+| YouTube | `youtube.com`、`youtu.be`、`googlevideo.com`、`ytimg.com` | `YouTube → Proxies` | MetaCubeX 规则集 · `youtube` |
+| Prime Video | `primevideo.com`、`amazonvideo.com`、`aiv-cdn.net` | `Streaming → Proxies` | MetaCubeX 规则集 · `primevideo` |
+| Netflix | `netflix.com`、`nflxvideo.net`、`nflximg.net` | `Streaming → Proxies` | MetaCubeX 规则集 · `netflix` |
+| Disney+ | `disneyplus.com`、`disney-plus.net`、`bamgrid.com` | `Streaming → Proxies` | MetaCubeX 规则集 · `disney` |
+| HBO Max | `hbomax.com`、`max.com`、`hbo.com` | `Streaming → Proxies` | MetaCubeX 规则集 · `hbo` |
+| Crunchyroll | `crunchyroll.com`、`crunchyrollcdn.com`、`crunchyrollsvc.com` | `Streaming → Proxies` | liandu2024 · `Crunchyroll.list` |
+| 共用播放接口 | NBC 等平台也使用的完整域名 `link.theplatform.com`，优先于下一行的 Paramount+ 名单 | `Proxies` | 本项目的优先规则，依据 blackmatrix7 · `ParamountPlus` 的共用条目 |
+| Paramount+ | `paramountplus.com`、`pplusstatic.com`、`cbsaavideo.com`。共用接口走上一行。 | `Streaming → Proxies` | blackmatrix7 · `ParamountPlus` |
+| TikTok | `tiktok.com`、`tiktokcdn.com`，上游还收录部分 CapCut 域名，如 `capcut.com` | `TikTok → Proxies` | blackmatrix7 · `TikTok` |
+| Spotify | `spotify.com`、`spotifycdn.com`、`scdn.co` | `Spotify → Proxies` | blackmatrix7 · `Spotify` |
+| Telegram | `telegram.org`、`t.me`、`telegra.ph`，以及上游收录的 IP 网段 | `Telegram → Proxies` | blackmatrix7 · `Telegram` |
+| Google | `google.com`、`gmail.com`、`googleapis.com`、`gstatic.com` 等。Gemini 和 YouTube 已在前面单独匹配。 | `Google → Proxies` | blackmatrix7 · `Google` |
+| GitHub | `github.com`、`githubusercontent.com`、`githubassets.com` | `GitHub → Proxies` | blackmatrix7 · `GitHub` |
+| Bilibili | `bilibili.com`、`bilibili.tv`、`bilivideo.com`、`b23.tv` | `Bilibili → DIRECT` | blackmatrix7 · `BiliBili` |
+| 巴哈姆特 | `gamer.com.tw`、`bahamut.com.tw`、`bahamut.akamaized.net` | `Bahamut → TW`，缺 `TW` 用 `HK`，两个都缺时用 `Proxies` | blackmatrix7 · `Bahamut` |
+| Microsoft 通用名单 | `microsoft.com`、`office.com`、`onedrive.com`、`xbox.com` 等剩余条目 | `Microsoft → DIRECT` | blackmatrix7 · `Microsoft` |
+| Apple 通用名单 | `apple.com`、`icloud.com`、`mzstatic.com` 等剩余条目。先匹配域名名单，再匹配关键词、IP、进程等其余条目。 | `Apple → DIRECT` | blackmatrix7 · `Apple_Domain.yaml`、`Apple.yaml` |
+| PayPal | `paypal.com`、`paypalobjects.com` | `PayPal → DIRECT` | blackmatrix7 · `PayPal` |
+| PT / BT Tracker | 私有和公开 Tracker 名单中的地址，例如 `torrentleech.org`、`m-team.cc` | `DIRECT` | blackmatrix7 · `PrivateTracker` |
+| Steam 通用名单 | `steampowered.com`、`steamcommunity.com`、`steamstatic.com` 等剩余条目。商店与下载的专门规则已经在前面匹配。 | `Steam → Proxies` | blackmatrix7 · `Steam` |
+
+### 通用名单和最后的兜底
+
+前面的固定 IP 范围和规则集带有 `no-resolve`。判断其中的 IP 条目时，内核只用已有的目标 IP。对于一直未分类的域名，走到内网和中国 IP 兜底时才会为这些规则主动解析。
+
+| 流量 | 匹配内容 | 初始出口 | 规则来源 |
+| --- | --- | --- | --- |
+| 国内域名 | `qq.com`、`taobao.com`、`jd.com` 等国内域名 | `DIRECT` | MetaCubeX GeoSite · `cn`，上游采用 blackmatrix7 的 `ChinaMax_Domain` |
+| BT 客户端 | 按内核识别到的进程名匹配。<br>qBittorrent：`qbittorrent`、`qbittorrent.exe`、`qbittorrent-nox`。<br>Transmission：`Transmission`、`Transmission.exe`、`transmission-daemon`、`transmission-qt`、`transmission-qt.exe`。<br>µTorrent 和 BitComet：`uTorrent`、`uTorrent.exe`、`BitComet`、`BitComet.exe`、`BitComet_x64.exe`。 | `DIRECT` | 本项目的 `BT_PROCESSES` |
+| Global 通用代理名单 | 先匹配域名名单，如 `wikipedia.org`、`reddit.com`，再匹配关键词、IP、进程等其余条目 | `Proxies` | blackmatrix7 · `Global_Domain.yaml`、`Global.yaml` |
+| 剩余目标解析到内网 IP | 前面的规则都未命中时，内核可解析目标域名。先检查回环、私网等内置范围，再补查 `100.64.0.0/10`。 | `DIRECT` | Mihomo 内置 `GEOIP,lan`，加上本项目的共享地址段规则 |
+| 剩余目标属于中国 IP | 用目标 IP 查库，匹配 `GEOIP,CN` | `DIRECT` | 当前客户端加载的 GeoIP 库，本项目默认指定 MetaCubeX 的 `geoip.metadb` / `geoip.dat` |
+| 其余流量 | 前面均未匹配时，由 `MATCH` 兜底 | `Final → Proxies` | 本项目定义的 `Final` 分组 |
+
+### 默认选项和手动切换
+
+| 分组 | 可选出口，按界面顺序 |
 | --- | --- |
-| 命中内网或国内规则的流量、最后判定为中国 IP 的未分类目标 | `DIRECT` |
-| ChatGPT / OpenAI、Gemini（含 AI Studio、NotebookLM）、Claude、Grok | `AI`，默认跟随 `Proxies` |
-| Netflix、Disney+、HBO Max、Prime Video、Crunchyroll、Paramount+ | `Streaming`，默认跟随 `Proxies` |
-| TikTok、Spotify、YouTube、Telegram、Google、GitHub、Steam 商店与社区 | 各有独立分组，默认跟随 `Proxies` |
-| Bilibili、Apple、Microsoft、PayPal、已知游戏下载 CDN | `DIRECT`。Bilibili 还可选 TW / HK / SG 等出口。 |
-| 巴哈姆特动画疯 | 优先 TW，其次 HK，再回到 `Proxies` |
-| 日本地区服务（mora、Hulu 日本版等）、Hulu 美版 / Peacock / Pandora、myTV SUPER | 分别走 JP、US、HK。缺对应地区时用 `Proxies`。 |
-| 其余流量 | `Final`，默认跟随 `Proxies` |
+| `Proxies` 总代理 | `Auto`（初始选择）、`Fallback`、已有的 `HK / JP / SG / US / TW`、`Manual`、`DIRECT` |
+| `AI`、`TikTok`、`Spotify`、`Streaming`、`YouTube`、`Telegram`、`Google`、`GitHub`、`Steam` | `Proxies`（初始选择）、已有的 `HK / JP / SG / US / TW`、`Manual` |
+| `Bilibili` | `DIRECT`（初始选择）、已有的 `TW / HK / SG`、`Proxies`、`Manual` |
+| `Bahamut` | 已有的 `TW / HK`、`Proxies`、`Manual`，以可用的第一项为初始选择 |
+| `Microsoft`、`Apple` | `DIRECT`（初始选择）、`Proxies`、已有的 `HK / JP / SG / US` |
+| `PayPal` | `DIRECT`（初始选择）、`Proxies`、已有的 `HK / US / SG` |
+| `Final` | `Proxies`（初始选择）、`DIRECT`、`Manual` |
 
-多数应用组可以选总代理、订阅内实际存在的地区组或 `Manual`。`Proxies` 初始选择 `Auto`。没有其他地区的节点时，`Manual` 只显示 `REJECT` 占位，选中会拒绝流量。客户端保存过的选择可能优先于初始设置。测速反映节点到测试地址的连通性，地区播放要用实际账号和线路验证。
+`Auto` 按测速结果选节点，`Fallback` 按顺序选择第一个可用节点。`Manual` 只列出五个地区组以外的节点，列表为空时用 `REJECT` 占位。客户端之前保存的选择可能优先于初始设置。测速反映节点到测试地址的连通性，地区播放要用实际账号和线路验证。
 
-地区服务优先于通用应用分流。Hulu 日版的 `prod.hjholdings.tv` 及其子域走日本规则，Paramount+ 与其他平台共用的 `link.theplatform.com` 跟随 `Proxies`。Steam 的已知网页例外优先于游戏下载直连。上游维护名单可能包含同品牌的其他服务，例如 TikTok 名单包含部分 CapCut 域名。
+
+<details>
+<summary>规则来源与完整地址</summary>
+
+感谢维护这些名单的作者和社区。脚本使用原始规则集，GeoSite 分类则由客户端实际加载的 `geosite.dat` 匹配。表中的 GeoSite YAML 便于查看该分类下的常见域名。
+
+MetaCubeX 的仓库记录了汇编所用的社区项目，包括 v2fly 的域名名单和 Loyalsoldier 的 GeoIP 数据。
+
+- MetaCubeX 下载与致谢 `https://github.com/MetaCubeX/meta-rules-dat#致谢`
+- v2fly 域名名单 `https://github.com/v2fly/domain-list-community`
+- Loyalsoldier GeoIP 数据 `https://github.com/Loyalsoldier/geoip`
+- blackmatrix7 国内域名名单 `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMax/ChinaMax_Domain.yaml`
+- Mihomo 路由规则说明 `https://wiki.metacubex.one/config/rules/`
+
+| 维护者 | 规则或数据库 | 原始地址 |
+| --- | --- | --- |
+| blackmatrix7 | `PrivateTracker.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PrivateTracker/PrivateTracker.yaml` |
+| blackmatrix7 | `Global.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global.yaml` |
+| blackmatrix7 | `Abema.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Abema/Abema.yaml` |
+| blackmatrix7 | `DMM.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/DMM/DMM.yaml` |
+| blackmatrix7 | `HuluJP.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HuluJP/HuluJP.yaml` |
+| blackmatrix7 | `HuluUSA.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HuluUSA/HuluUSA.yaml` |
+| blackmatrix7 | `Peacock.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Peacock/Peacock.yaml` |
+| blackmatrix7 | `Pandora.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Pandora/Pandora.yaml` |
+| blackmatrix7 | `Niconico.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Niconico/Niconico.yaml` |
+| blackmatrix7 | `TVer.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TVer/TVer.yaml` |
+| blackmatrix7 | `ParamountPlus.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ParamountPlus/ParamountPlus.yaml` |
+| blackmatrix7 | `TikTok.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.yaml` |
+| blackmatrix7 | `Spotify.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.yaml` |
+| blackmatrix7 | `Telegram.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml` |
+| blackmatrix7 | `Google.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml` |
+| blackmatrix7 | `GitHub.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml` |
+| blackmatrix7 | `Microsoft.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Microsoft/Microsoft.yaml` |
+| blackmatrix7 | `Apple.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.yaml` |
+| blackmatrix7 | `PayPal.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal.yaml` |
+| blackmatrix7 | `BiliBili.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.yaml` |
+| blackmatrix7 | `Bahamut.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Bahamut/Bahamut.yaml` |
+| blackmatrix7 | `Steam.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.yaml` |
+| blackmatrix7 | `SteamCN.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/SteamCN/SteamCN.yaml` |
+| blackmatrix7 | `Apple_Domain.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple_Domain.yaml` |
+| blackmatrix7 | `Global_Domain.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Global/Global_Domain.yaml` |
+| MetaCubeX | `netflix.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.yaml` |
+| MetaCubeX | `primevideo.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.yaml` |
+| MetaCubeX | `mytvsuper.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/mytvsuper.yaml` |
+| MetaCubeX | `disney.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.yaml` |
+| MetaCubeX | `hbo.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.yaml` |
+| MetaCubeX | `youtube.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.yaml` |
+| liandu2024 | `Crunchyroll.list` | `https://raw.githubusercontent.com/liandu2024/clash/main/list/Crunchyroll.list` |
+| Hawaiine | `mora.yaml` | `https://raw.githubusercontent.com/Hawaiine/mihomo-rules/main/ruleset/mora/mora.yaml` |
+| Sukka | `game-download.txt` | `https://ruleset.skk.moe/Clash/domainset/game-download.txt` |
+| caserangle | `steamstore.yaml` | `https://raw.githubusercontent.com/caserangle/clash-rule/main/steamstore.yaml` |
+| MetaCubeX GeoSite | `private` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.yaml` |
+| MetaCubeX GeoSite | `unext` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/unext.yaml` |
+| MetaCubeX GeoSite | `radiko` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/radiko.yaml` |
+| MetaCubeX GeoSite | `nhk` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/nhk.yaml` |
+| MetaCubeX GeoSite | `dlsite` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/dlsite.yaml` |
+| MetaCubeX GeoSite | `openai` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.yaml` |
+| MetaCubeX GeoSite | `google-gemini` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.yaml` |
+| MetaCubeX GeoSite | `anthropic` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/anthropic.yaml` |
+| MetaCubeX GeoSite | `xai` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/xai.yaml` |
+| MetaCubeX GeoSite | `microsoft@cn` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft%40cn.yaml` |
+| MetaCubeX GeoSite | `apple-cn` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.yaml` |
+| MetaCubeX GeoSite | `category-games@cn` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games%40cn.yaml` |
+| MetaCubeX GeoSite | `cn` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.yaml` |
+| MetaCubeX GeoSite | `geosite.dat` | `https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat` |
+| MetaCubeX GeoIP | `geoip.metadb` | `https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb` |
+| MetaCubeX GeoIP | `geoip.dat` | `https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat` |
+| Mihomo 内核 | `GEOIP,lan` | `https://raw.githubusercontent.com/MetaCubeX/mihomo/Meta/rules/common/geoip.go` |
+
+</details>
 
 ## 更新和排查
 
@@ -103,16 +254,7 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 - **图标和节点名字**。图标从仓库加载，缓存失效或图片不可用时客户端可能只显示首字母。TW 组与台湾节点旗帜显示为中国国旗，地区仍归入 TW。图标来源与许可见 `icons/README.md`。
 
 <details>
-<summary>规则来源与维护检查</summary>
-
-上游规则集
-
-- blackmatrix7 `https://github.com/blackmatrix7/ios_rule_script`
-- MetaCubeX `https://github.com/MetaCubeX/meta-rules-dat`
-- Hawaiine `https://github.com/Hawaiine/mihomo-rules/blob/main/ruleset/mora/mora.yaml`
-- liandu2024 `https://github.com/liandu2024/clash/blob/main/list/Crunchyroll.list`
-- Sukka `https://ruleset.skk.moe/Clash/domainset/game-download.txt`
-- caserangle `https://github.com/caserangle/clash-rule`
+<summary>维护检查</summary>
 
 Global 与 Apple 的域名名单、其余规则分别下载，维护时用同一上游提交核对两份名单合起来是否完整。运行时两份文件各自更新。
 
