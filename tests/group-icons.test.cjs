@@ -18,7 +18,7 @@ function run(script, regions = ['香港','日本','新加坡','美国','台湾']
       cipher:'aes-128-gcm', password:'TEST-ONLY'}))})));
 }
 
-for (const script of ['linkcube-generic.js','flclash-single.js','flclash-mobile.js']) {
+for (const script of ['clash-overrides.js','flclash-single.js','flclash-mobile.js']) {
   test(script + ' uses all 24 plain group names and approved A icons', () => {
     const out = run(script);
     assert.deepEqual(out['proxy-groups'].map(group => group.name), names);

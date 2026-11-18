@@ -12,7 +12,7 @@ function load(script) {
 function node(name) {
   return {name,type:'ss',server:'192.0.2.1',port:10000,cipher:'aes-128-gcm',password:'🇹🇼 台湾 01'};
 }
-for (const script of ['linkcube-generic.js','flclash-single.js','flclash-mobile.js']) {
+for (const script of ['clash-overrides.js','flclash-single.js','flclash-mobile.js']) {
   test(script+' changes Taiwan flags and all retained node exits without changing credentials',()=>{
     const old='🇹🇼 台湾 01', renamed='🇨🇳 台湾 01';
     const config={proxies:[node(old),{...node('Japan Test'),'dialer-proxy':old}],

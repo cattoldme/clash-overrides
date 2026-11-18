@@ -32,7 +32,7 @@ function paramountRoute(config,host) {
         payload.some(line=>matches(line.split(','))));
   })?.split(',')[2];
 }
-for(const script of ['linkcube-generic.js','flclash-single.js']) {
+for(const script of ['clash-overrides.js','flclash-single.js']) {
   test(script+' keeps the NBC shared manifest host on Proxies while Paramount-only hosts use Streaming',()=>{
     const c=output(script);
     assert.equal(paramountRoute(c,'link.theplatform.com'),'Proxies');

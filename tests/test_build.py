@@ -14,7 +14,7 @@ class BuildTests(unittest.TestCase):
             target=Path(directory)
             self.assertEqual(target.resolve().parent,ROOT.resolve())
             (target/'scripts').mkdir()
-            for filename in ['linkcube-generic.js','linkcube-generic-merge.yaml',
+            for filename in ['clash-overrides.js','clash-overrides-merge.yaml',
                              'flclash-single.js','flclash-mobile.js','scripts/build_flclash.py']:
                 shutil.copyfile(ROOT/filename,target/filename)
             mobile=target/'flclash-mobile.js'

@@ -20,7 +20,7 @@ function load(script) {
   vm.runInContext(fs.readFileSync(path.join(__dirname,'..',script),'utf8'),ctx);
   return config=>ctx.main(config);
 }
-for(const script of ['linkcube-generic.js','flclash-single.js']) {
+for(const script of ['clash-overrides.js','flclash-single.js']) {
   for(const field of ['force-domain','skip-domain','skip-src-address','skip-dst-address']) {
     for(const dnsState of ['enabled','disabled','absent']) {
       test(script+' retains '+field+' providers with DNS '+dnsState,()=>{

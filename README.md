@@ -1,6 +1,6 @@
 # Clash 通用分流覆写
 
-给已有的机场订阅加上按应用分流、地区选节点和国内直连。**主要支持 FlClash（Windows / Android）**，也提供 Clash Verge Rev 的两份配套文件。文件名里的 LinkCube 是历史名称，其他机场也可以使用。
+给已有的机场订阅加上按应用分流、地区选节点和国内直连。**主要支持 FlClash（Windows / Android）**，也提供 Clash Verge Rev 的两份配套文件。支持符合下方格式的机场订阅。
 
 ## 我的订阅能用吗？
 
@@ -49,7 +49,7 @@ Windows 的 TUN 默认 `any:53` 已匹配进入 TUN 的 TCP 和 UDP 53 请求。
 
 ## Clash Verge Rev
 
-本项目对 Clash Verge Rev 做基础适配。右键 **订阅** 里的目标卡片，将 [配套 YAML](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/linkcube-generic-merge.yaml) 粘贴到 **扩展配置**，将 [通用 JS](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/linkcube-generic.js) 粘贴到同一订阅的 **扩展脚本**。保存后重新应用，检查新分组是否出现。客户端会先合并 YAML，再执行 JS。 [官方扩展说明](https://www.clashverge.dev/guide/extend.html)
+本项目对 Clash Verge Rev 做基础适配。右键 **订阅** 里的目标卡片，将 [配套 YAML](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/clash-overrides-merge.yaml) 粘贴到 **扩展配置**，将 [通用 JS](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/clash-overrides.js) 粘贴到同一订阅的 **扩展脚本**。保存后重新应用，检查新分组是否出现。客户端会先合并 YAML，再执行 JS。 [官方扩展说明](https://www.clashverge.dev/guide/extend.html)
 
 应用设置仍管理端口、模式、全局 IPv6、统一延迟和客户端接管的 TUN 项。原订阅如果有自己的内网 DNS 或 Fake-IP 例外，先备份，并把需要保留的条目合并进配套 YAML 的对应字段。Verge 会整项替换 YAML 里写出的 DNS 子字段，例如 `nameserver-policy` 和 `fake-ip-filter`。 [配置优先级和合并规则](https://www.clashverge.dev/guide/extend.html)
 

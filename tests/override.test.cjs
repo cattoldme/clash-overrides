@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const source = fs.readFileSync(process.env.SCRIPT_PATH || path.join(__dirname, '..', 'linkcube-generic.js'), 'utf8');
+const source = fs.readFileSync(process.env.SCRIPT_PATH || path.join(__dirname, '..', 'clash-overrides.js'), 'utf8');
 const plain = x => JSON.parse(JSON.stringify(x));
 function load(setup = '') {
   const ctx = vm.createContext({});

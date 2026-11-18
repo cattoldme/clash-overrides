@@ -14,7 +14,7 @@ function load(script,setup='') {
     dns:{enable:true},
   })));
 }
-for(const script of ['linkcube-generic.js','flclash-single.js']) {
+for(const script of ['clash-overrides.js','flclash-single.js']) {
   test(script+' keeps only nodes outside the five regions in Manual and rejects an empty selection',()=>{
     const main=load(script);
     for(let mask=0;mask<32;mask++) {

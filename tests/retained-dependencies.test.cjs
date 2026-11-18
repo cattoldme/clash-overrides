@@ -22,7 +22,7 @@ const exits=[
   ['sub-rule',name=>({'sub-rules':{entry:['DOMAIN,corp.example,'+name,'MATCH,DIRECT']}})],
   ['logical sub-rule',name=>({'sub-rules':{entry:['AND,((DOMAIN,corp.example),(NETWORK,TCP)),'+name,'MATCH,DIRECT']}})],
 ];
-for(const script of ['linkcube-generic.js','flclash-single.js']) {
+for(const script of ['clash-overrides.js','flclash-single.js']) {
   for(const [label,extra] of exits) {
     test(script+' rejects deleted '+label+' exit before changing input',()=>{
       const c=input(extra('OldGroup')),before=plain(c);

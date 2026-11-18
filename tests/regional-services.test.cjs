@@ -38,7 +38,7 @@ function route(config,host) {
     if(matches(rule,host))return fields[2];
   }
 }
-for(const script of ['linkcube-generic.js','flclash-single.js']) {
+for(const script of ['clash-overrides.js','flclash-single.js']) {
   test(script+' removes the unmaintained handwritten Japan website list while retaining maintained categories',()=>{
     const c=load(script)(names);
     for(const domain of ['lemino.docomo.ne.jp','fod.fujitv.co.jp','telasa.jp','wowow.co.jp','animestore.docomo.ne.jp',

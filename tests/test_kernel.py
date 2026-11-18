@@ -20,7 +20,7 @@ import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
 BIN=os.environ.get('MIHOMO_BIN')
-SCRIPTS=['linkcube-generic.js','flclash-single.js','flclash-mobile.js']
+SCRIPTS=['clash-overrides.js','flclash-single.js','flclash-mobile.js']
 
 
 def transformed(script, config, setup='', expression='main(config)'):

@@ -17,7 +17,7 @@ function load(script,setup='') {
   if(setup)vm.runInContext(setup,ctx);
   return cfg=>plain(ctx.main(cfg));
 }
-for(const script of ['linkcube-generic.js','flclash-single.js']) {
+for(const script of ['clash-overrides.js','flclash-single.js']) {
   for(const [domain,previous,expected] of [
     ['corp.example',{'+.corp.example':['192.168.1.53']},['192.168.1.53']],
     ['corp.example',{'corp.example':['192.168.1.53']},['192.168.1.53']],
@@ -114,7 +114,7 @@ for(const script of ['linkcube-generic.js','flclash-single.js']) {
     const before=plain(c.dns);
     const out=load(script)(c);
     assert.deepEqual(out['rule-providers'].Private,provider);
-    if(script==='linkcube-generic.js') assert.deepEqual(out.dns,before);
+    if(script==='clash-overrides.js') assert.deepEqual(out.dns,before);
   });
 }
 for(const field of ['nameserver-policy','proxy-server-nameserver-policy']) {
@@ -123,13 +123,13 @@ for(const field of ['nameserver-policy','proxy-server-nameserver-policy']) {
     c.dns.enable=false;
     c.dns[field]={[prefix+'Private']:['192.0.2.53']};
     const before=plain(c.dns);
-    const out=load('linkcube-generic.js')(c);
+    const out=load('clash-overrides.js')(c);
     assert.deepEqual(out['rule-providers'].Private,provider);
     assert.deepEqual(out.dns,before);
   });
 }
 
-for(const script of ['linkcube-generic.js','flclash-single.js']) {
+for(const script of ['clash-overrides.js','flclash-single.js']) {
   for(const enabled of [true,false]) {
     for(const [enhanced,mode,rule] of [
       ['FAKE-IP','rule','RULE-SET,Private,real-ip'],
@@ -145,7 +145,7 @@ for(const script of ['linkcube-generic.js','flclash-single.js']) {
       const before=plain(c.dns);
       const out=load(script)(c);
       assert.deepEqual(out['rule-providers'].Private,provider);
-      if(script==='linkcube-generic.js' && !enabled) assert.deepEqual(out.dns,before);
+      if(script==='clash-overrides.js' && !enabled) assert.deepEqual(out.dns,before);
     });
   }
 }

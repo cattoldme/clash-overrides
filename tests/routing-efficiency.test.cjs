@@ -9,7 +9,7 @@ function output(script) {
   return JSON.parse(JSON.stringify(context.main({proxies:[{name:'香港 Test',type:'ss',
     server:'192.0.2.1',port:10000,cipher:'aes-128-gcm',password:'TEST-ONLY'}]})));
 }
-for(const script of ['linkcube-generic.js','flclash-single.js']) {
+for(const script of ['clash-overrides.js','flclash-single.js']) {
   test(script+' checks HTTP 204 instead of counting error pages as healthy',()=>{
     const groups=output(script)['proxy-groups'].filter(group=>group.type!=='select');
     assert(groups.length>0);

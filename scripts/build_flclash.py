@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--check', action='store_true', help='Fail when either published JS needs regeneration')
 args = parser.parse_args()
-base = yaml.safe_load((ROOT / 'linkcube-generic-merge.yaml').read_text(encoding='utf-8'))
-source = (ROOT / 'linkcube-generic.js').read_text(encoding='utf-8')
+base = yaml.safe_load((ROOT / 'clash-overrides-merge.yaml').read_text(encoding='utf-8'))
+source = (ROOT / 'clash-overrides.js').read_text(encoding='utf-8')
 wrapper = '''
 // Apply the companion YAML before the shared routing transform.
 // Unsupported subscriptions retain the shared script's unchanged-input behavior.

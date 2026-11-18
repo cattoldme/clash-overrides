@@ -1,4 +1,4 @@
-# 与同版 linkcube-generic.js 配套；先 Merge，再 Script。
+# 与同版 clash-overrides.js 配套；先 Merge，再 Script。
 # 端口、运行模式、全局 IPv6 和 TUN 开关仍由客户端管理。
 find-process-mode: strict
 keep-alive-interval: 30

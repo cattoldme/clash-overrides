@@ -22,7 +22,7 @@ UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, uni
 class MergeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.config = yaml.load((ROOT/'linkcube-generic-merge.yaml').read_text(encoding='utf-8'), Loader=UniqueLoader)
+        cls.config = yaml.load((ROOT/'clash-overrides-merge.yaml').read_text(encoding='utf-8'), Loader=UniqueLoader)
 
     def test_process_lookup_not_forced_globally(self):
         self.assertEqual(self.config['find-process-mode'], 'strict')
@@ -62,7 +62,7 @@ class MergeTests(unittest.TestCase):
         cfg['proxies'] = [{'name': '日本 Test', 'type': 'ss', 'server': '192.0.2.1', 'port': 10000,
                            'cipher': 'aes-128-gcm', 'password': 'TEST-ONLY'}]
         runner = "const fs=require('fs'),vm=require('vm');const c=vm.createContext({});vm.runInContext(fs.readFileSync(process.argv[1],'utf8'),c);process.stdout.write(JSON.stringify(c.main(JSON.parse(fs.readFileSync(0,'utf8')))));"
-        result = subprocess.run(['node', '-e', runner, str(ROOT/'linkcube-generic.js')], input=json.dumps(cfg),
+        result = subprocess.run(['node', '-e', runner, str(ROOT/'clash-overrides.js')], input=json.dumps(cfg),
                                 text=True, encoding='utf-8', capture_output=True, timeout=10, check=True)
         out = json.loads(result.stdout)
         groups = {g['name'] for g in out['proxy-groups']}
@@ -99,7 +99,7 @@ class MergeTests(unittest.TestCase):
         merged = {**self.config, **fixture}
         runner = "const fs=require('fs'),vm=require('vm');const c=vm.createContext({});vm.runInContext(fs.readFileSync(process.argv[1],'utf8'),c);process.stdout.write(JSON.stringify(c.main(JSON.parse(fs.readFileSync(0,'utf8')))));"
         outputs = []
-        for script, config in [('linkcube-generic.js', merged), ('flclash-single.js', fixture)]:
+        for script, config in [('clash-overrides.js', merged), ('flclash-single.js', fixture)]:
             result = subprocess.run(['node', '-e', runner, str(ROOT/script)], input=json.dumps(config),
                                     text=True, encoding='utf-8', capture_output=True, timeout=10, check=True)
             outputs.append(json.loads(result.stdout))
