@@ -6,16 +6,16 @@
 
 ## FlClash：只导入一个 JS
 
-**桌面版 FlClash 单文件地址：**
+**[下载 FlClash 桌面版脚本](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/flclash-single.js)**
 
 ```text
-https://raw.githubusercontent.com/cattoldme/clash-overrides/main/flclash-single.js
+https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/flclash-single.js
 ```
 
-**Android 省电版单文件地址：**
+**[下载 FlClash Android 省电版脚本](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/flclash-mobile.js)**
 
 ```text
-https://raw.githubusercontent.com/cattoldme/clash-overrides/main/flclash-mobile.js
+https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/flclash-mobile.js
 ```
 
 两版使用同一套 A 风格彩色图标：服务保留品牌色，AI、Streaming、Proxies 等功能组也使用彩色符号，地区使用旗帜图片。TW 分组使用中国国旗；台湾节点名称中的 🇹🇼 同步替换为 🇨🇳，链式节点及保留配置中的出口引用一起更新，密码等连接信息不变。若旗帜是节点唯一的台湾地区标识，会补上 TW 文字，保证再次应用仍分入台湾组。分组名称保持纯文字；FlClash 的图标样式应选择显示图标，不能设为隐藏。
@@ -84,10 +84,10 @@ UDP/TCP 53 接管不包含 DoH/DoT，也不涵盖未进入 TUN/VPN 的流量。W
 
 | 文件 | 用途 | 原始文件链接 |
 | --- | --- | --- |
-| `linkcube-generic.js` | 生成策略组、规则及 DNS 分流 | [下载脚本](https://raw.githubusercontent.com/cattoldme/clash-overrides/main/linkcube-generic.js) |
-| `linkcube-generic-merge.yaml` | DNS、Fake-IP、规则数据更新等基础配置 | [下载配套 YAML](https://raw.githubusercontent.com/cattoldme/clash-overrides/main/linkcube-generic-merge.yaml) |
+| `linkcube-generic.js` | 生成策略组、规则及 DNS 分流 | [下载脚本](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/linkcube-generic.js) |
+| `linkcube-generic-merge.yaml` | DNS、Fake-IP、规则数据更新等基础配置 | [下载配套 YAML](https://raw.githubusercontent.com/cattoldme/clash-overrides/refs/heads/main/linkcube-generic-merge.yaml) |
 
-请使用同一版本的两个文件。`main` 链接随仓库更新；需要固定版本时，将链接中的 `main` 换成所选提交的完整 SHA。
+请使用同一版本的两个文件。以上链接跟随 `main` 分支。需要固定版本时，将链接中的 `refs/heads/main` 整段替换为所选提交的完整 SHA。
 
 ## 在 Clash Verge Rev 中使用
 
