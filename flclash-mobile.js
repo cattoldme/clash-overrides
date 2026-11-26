@@ -217,6 +217,7 @@ function buildRules(japanTarget, regionTargets) {
     LAN_DOMAINS.map((domain) => `DOMAIN-SUFFIX,${domain},DIRECT`),
     ["GEOSITE,private,DIRECT"],
     customRules(),
+    BT_PROCESSES.map((name) => `PROCESS-NAME,${name},DIRECT`),
     // HuluUSA 上游也含日版接口，先固定到日本，防止误送美国。
     [`DOMAIN-SUFFIX,prod.hjholdings.tv,${regionTargets.JP || GROUP.Proxies}`],
     JAPAN_RULESETS.map((name) => ruleSet(name, japanTarget)),
@@ -267,7 +268,6 @@ function buildRules(japanTarget, regionTargets) {
     // 只把已知游戏下载域名直连，不把整个 Steam/aria2/FDM 进程强制直连。
     ruleSet("Steam", GROUP.Steam),
     "GEOSITE,cn,DIRECT",
-  ], BT_PROCESSES.map((name) => `PROCESS-NAME,${name},DIRECT`), [
     ruleSet("GlobalDomain", GROUP.Proxies),
     ruleSet("Global", GROUP.Proxies),
     // 未分类域名此时才解析：先接住解析到内网的 NAS/自建域名，再判断中国 IP。
@@ -368,7 +368,8 @@ function configureDns(config) {
     dns["fake-ip-filter"] = Array.from(new Set(current.concat(
       LAN_DOMAINS.map((domain) => `+.${domain}`),
       ["+.weixin.qq.com", "+.wechat.com", "+.weixin.com", "+.wx.qq.com",
-       "+.qpic.cn", "+.qlogo.cn", "+.gtimg.com", "+.ntp.org", "time.windows.com"]
+       "+.qpic.cn", "+.qlogo.cn", "+.gtimg.com", "+.ntp.org", "time.windows.com",
+       "*.msftncsi.com", "*.msftconnecttest.com", "stun.*.*", "stun.*.*.*"]
     )));
   }
 }
@@ -728,6 +729,7 @@ main = function(config) {
     prepared[key] = Object.assign({}, copied[key] || {}, defaults[key]);
   }
   const previousDns = copied.dns || {};
+  if (previousDns["enhanced-mode"]) prepared.dns["enhanced-mode"] = previousDns["enhanced-mode"];
   prepared.dns["nameserver-policy"] = Object.assign({},
     defaults.dns["nameserver-policy"], previousDns["nameserver-policy"] || {});
   const filterMode = previousDns["fake-ip-filter-mode"] || "blacklist";

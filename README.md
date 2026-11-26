@@ -37,6 +37,7 @@ FlClash v0.9.3 资源页源码 `https://github.com/chen08209/FlClash/blob/be8473
 | 游戏下载规则集更新 | 12 小时 | 24 小时 |
 | 地理数据建议更新周期 | 24 小时 | 72 小时 |
 | 统一延迟 | 开 | 关 |
+| 域名嗅探 | 默认 HTTP 80、TLS 443、QUIC 443；保留订阅显式关闭和自定义端口 | 沿用订阅 |
 
 两版的分流规则和默认出口相同。手机版主要靠降低测速和更新频率减少后台工作，实际续航取决于设备和网络。启动时仍会做首次测速。
 
@@ -74,7 +75,7 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 
 桌面版和手机版使用同一套分流。规则模式下，按下面的表格从上往下检查，先命中的可用规则优先。`DIRECT` 表示直连，`AI → Proxies` 表示进入 `AI` 分组，初始跟随总代理。域名是上游名单里的例子，完整名单会随上游更新。上游规则的下载地址见文末「规则来源」。
 
-### 内网和自定义规则
+### 内网、自定义规则和 BT 客户端
 
 | 流量 | 匹配内容 | 出口 | 规则来源 |
 | --- | --- | --- | --- |
@@ -82,6 +83,7 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 | 常见内网域名 | `localhost`、`lan`、`local`、`home.arpa`、`internal`、`localdomain` 及其子域名 | `DIRECT` | 本项目的 `LAN_DOMAINS` |
 | 其他本地域名 | GeoSite 的本地域名分类，例如 `router.asus.com` | `DIRECT` | MetaCubeX GeoSite · `private` |
 | 用户自定义域名 | 脚本顶部填写的域名及其子域名。更具体的后缀优先，相同后缀同时填写时代理优先。 | `DIRECT` 或 `Proxies` | 本项目的 `CUSTOM_DIRECT_DOMAINS`、`CUSTOM_PROXY_DOMAINS`，初始为空 |
+| BT 客户端 | 按内核识别到的进程名匹配。<br>qBittorrent：`qbittorrent`、`qbittorrent.exe`、`qbittorrent-nox`。<br>Transmission：`Transmission`、`Transmission.exe`、`transmission-daemon`、`transmission-qt`、`transmission-qt.exe`。<br>µTorrent 和 BitComet：`uTorrent`、`uTorrent.exe`、`BitComet`、`BitComet.exe`、`BitComet_x64.exe`。 | `DIRECT` | 本项目的 `BT_PROCESSES` |
 
 ### 地区限定服务
 
@@ -147,7 +149,6 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 | 流量 | 匹配内容 | 初始出口 | 规则来源 |
 | --- | --- | --- | --- |
 | 国内域名 | `qq.com`、`taobao.com`、`jd.com` 等国内域名 | `DIRECT` | MetaCubeX GeoSite · `cn`，上游采用 blackmatrix7 的 `ChinaMax_Domain` |
-| BT 客户端 | 按内核识别到的进程名匹配。<br>qBittorrent：`qbittorrent`、`qbittorrent.exe`、`qbittorrent-nox`。<br>Transmission：`Transmission`、`Transmission.exe`、`transmission-daemon`、`transmission-qt`、`transmission-qt.exe`。<br>µTorrent 和 BitComet：`uTorrent`、`uTorrent.exe`、`BitComet`、`BitComet.exe`、`BitComet_x64.exe`。 | `DIRECT` | 本项目的 `BT_PROCESSES` |
 | Global 通用代理名单 | 先匹配域名名单，如 `wikipedia.org`、`reddit.com`，再匹配关键词、IP、进程等其余条目 | `Proxies` | blackmatrix7 · `Global_Domain.yaml`、`Global.yaml` |
 | 剩余目标解析到内网 IP | 前面的规则都未命中时，内核可解析目标域名。先检查回环、私网等内置范围，再补查 `100.64.0.0/10`。 | `DIRECT` | Mihomo 内置 `GEOIP,lan`，加上本项目的共享地址段规则 |
 | 剩余目标属于中国 IP | 用目标 IP 查库，匹配 `GEOIP,CN` | `DIRECT` | 当前客户端加载的 GeoIP 库，本项目默认指定 MetaCubeX 的 `geoip.metadb` / `geoip.dat` |

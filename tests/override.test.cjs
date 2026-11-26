@@ -105,10 +105,19 @@ test('Steam CDN stays direct; store rules beat broad Steam matching',()=>{
   assert(!r.includes('PROCESS-NAME,steam.exe,DIRECT'));
   assert(!r.includes('PROCESS-NAME,steamservice.exe,DIRECT'));
 });
-test('only dedicated torrent process fallback, no general download bypass',()=>{
-  const r=output().rules;assert(r.includes('PROCESS-NAME,qbittorrent.exe,DIRECT'));
+test('dedicated BT processes follow custom exceptions and precede all regional and platform rules',()=>{
+  const run=load('CUSTOM_DIRECT_DOMAINS.push("nas.example"); CUSTOM_PROXY_DOMAINS.push("proxy.example")');
+  const r=plain(run(input())).rules;
+  const start=r.indexOf('GEOSITE,private,DIRECT');
+  assert(start>=0);
+  assert.deepEqual(new Set(r.slice(start+1,start+3)),new Set([
+    'DOMAIN-SUFFIX,nas.example,DIRECT','DOMAIN-SUFFIX,proxy.example,Proxies']));
+  const bt=r.filter(rule=>rule.startsWith('PROCESS-NAME,'));
+  assert(bt.includes('PROCESS-NAME,qbittorrent.exe,DIRECT'));
+  assert(bt.every(rule=>rule.endsWith(',DIRECT')));
+  assert.deepEqual(r.slice(start+3,start+3+bt.length),bt);
+  assert.equal(r[start+3+bt.length],'DOMAIN-SUFFIX,prod.hjholdings.tv,JP');
   assert(!r.some(x=>x.includes('aria2c')||x.includes('fdm')||x.includes('RULE-SET,Download,')));
-  assert(r.indexOf('GEOSITE,cn,DIRECT')<r.indexOf('PROCESS-NAME,qbittorrent.exe,DIRECT'));
 });
 test('domestic-oriented groups still default direct',()=>{
   const c=output();for(const name of ['Bilibili','Microsoft','Apple','PayPal'])

@@ -28,6 +28,10 @@ for(const script of ['clash-overrides.js','flclash-single.js']) {
         const expected=plain(config);
         const run=load(script);
         const out=plain(run(config));
+        if(script==='flclash-single.js') {
+          expected.sniffer.sniff.TLS={ports:[443]};
+          expected.sniffer.sniff.QUIC={ports:[443]};
+        }
         assert.deepEqual(out.sniffer,expected.sniffer);
         for(const name of ['Private','Extra'])
           assert.deepEqual(out['rule-providers'][name],expected['rule-providers'][name]);
@@ -42,7 +46,7 @@ for(const script of ['clash-overrides.js','flclash-single.js']) {
     const expected=plain(config['rule-providers'].Private);
     const out=load(script)(config);
     assert.deepEqual(plain(out['rule-providers'].Private),expected);
-    assert.equal(out.sniffer.enable,false);
+    assert.deepEqual(plain(out.sniffer),config.sniffer);
   });
   for(const kind of ['missing','collision','removed-exit']) {
     test(script+' rejects '+kind+' sniffer dependencies before modifying input',()=>{

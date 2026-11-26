@@ -12,6 +12,31 @@ parser.add_argument('--check', action='store_true', help='Fail when either publi
 args = parser.parse_args()
 base = yaml.safe_load((ROOT / 'clash-overrides-merge.yaml').read_text(encoding='utf-8'))
 source = (ROOT / 'clash-overrides.js').read_text(encoding='utf-8')
+desktop_sniffer = '''  const sniffer = prepared.sniffer || {};
+  if (sniffer.enable !== false) {
+    sniffer.enable = true;
+    const sniff = sniffer.sniff || {};
+    // Older profiles apply port-whitelist to every protocol named in sniffing.
+    if (Object.keys(sniff).length === 0) {
+      for (const name of sniffer.sniffing || []) {
+        sniff[name] = {ports: sniffer["port-whitelist"] || []};
+      }
+    }
+    for (const [protocol, port] of [["HTTP", 80], ["TLS", 443], ["QUIC", 443]]) {
+      const key = Object.keys(sniff).find(name => name.toUpperCase() === protocol) || protocol;
+      const settings = sniff[key] || {};
+      const ports = settings.ports || [];
+      if (!ports.length || (protocol === "HTTP" && ports.every(value => String(value) === "443"))) {
+        settings.ports = [port];
+      } else if (protocol !== "HTTP" && !ports.some(value => String(value) === "443")) {
+        settings.ports = ports.concat(port);
+      }
+      sniff[key] = settings;
+    }
+    sniffer.sniff = sniff;
+    prepared.sniffer = sniffer;
+  }
+'''
 wrapper = '''
 // Apply the companion YAML before the shared routing transform.
 // Unsupported subscriptions retain the shared script's unchanged-input behavior.
@@ -28,7 +53,8 @@ main = function(config) {
   for (const key of ["profile", "tun", "dns"]) {
     prepared[key] = Object.assign({}, copied[key] || {}, defaults[key]);
   }
-  const previousDns = copied.dns || {};
+%s  const previousDns = copied.dns || {};
+  if (previousDns["enhanced-mode"]) prepared.dns["enhanced-mode"] = previousDns["enhanced-mode"];
   prepared.dns["nameserver-policy"] = Object.assign({},
     defaults.dns["nameserver-policy"], previousDns["nameserver-policy"] || {});
   const filterMode = previousDns["fake-ip-filter-mode"] || "blacklist";
@@ -55,7 +81,8 @@ for name, (filename, routing, settings) in profiles.items():
     content += '// Contains no nodes or credentials. Client settings can override script output.\n'
     content += source.rstrip() + '\n\nconst FLCLASH_PROFILE = Object.assign({}, DESKTOP_PROFILE, '
     content += json.dumps(routing) + ');\nconst FLCLASH_BASE = '
-    content += json.dumps(profile_base, ensure_ascii=False, indent=2) + ';\n' + wrapper
+    content += json.dumps(profile_base, ensure_ascii=False, indent=2) + ';\n'
+    content += wrapper % (desktop_sniffer if name == 'desktop' else '')
     target = ROOT / filename
     if args.check:
         if not target.exists() or target.read_text(encoding='utf-8') != content:

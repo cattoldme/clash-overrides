@@ -73,6 +73,50 @@ test('provider inputs and empty subscriptions remain untouched', () => {
     assert.deepEqual(config, before);
   }
 });
+
+test('desktop merges protocol ports without losing sniffer options or modifying the subscription', () => {
+  const options = {'skip-domain': ['+.local'], 'force-domain': ['+.example.org'],
+    'skip-src-address': ['192.0.2.0/24'], 'skip-dst-address': ['198.51.100.0/24'],
+    'port-whitelist': [80, 443], 'parse-pure-ip': false};
+  for (const [httpPorts, expected] of [[[443], [80]], [['443'], [80]],
+    [[80, '8080-8880'], [80, '8080-8880']], [[443, 8080], [443, 8080]]]) {
+    const config = {...input(), sniffer: {...options, sniff: {
+      HTTP: {ports: httpPorts, 'override-destination': false},
+      tls: {ports: [8443]}, QUIC: {ports: ['443', 8443]}}}};
+    const original = plain(config);
+    const run = load();
+    const out = plain(run(config));
+    assert.deepEqual(out.sniffer, {...options, enable: true, sniff: {
+      HTTP: {ports: expected, 'override-destination': false},
+      tls: {ports: [8443, 443]}, QUIC: {ports: ['443', 8443]}}});
+    assert.deepEqual(plain(run(out)).sniffer,out.sniffer);
+    assert.deepEqual(config, original);
+  }
+});
+
+test('desktop preserves legacy sniffing ports when adding the per-protocol map', () => {
+  const sniffer = {sniffing: ['TLS'], 'port-whitelist': [8443]};
+  assert.deepEqual(plain(load()({...input(), sniffer})).sniffer, {...sniffer, enable: true,
+    sniff: {TLS: {ports: [8443, 443]}, HTTP: {ports: [80]}, QUIC: {ports: [443]}}});
+});
+
+test('only a fake-ip blacklist receives deduplicated Windows probe and STUN entries', () => {
+  const entries = ['*.msftncsi.com', '*.msftconnecttest.com', 'stun.*.*', 'stun.*.*.*'];
+  const run = load();
+  for (const enhanced of ['fake-ip', 'redir-host']) {
+    for (const mode of [undefined, 'blacklist', 'whitelist', 'rule']) {
+      const eligible = enhanced === 'fake-ip' && (!mode || mode === 'blacklist');
+      const existing = mode === 'rule' ? ['MATCH,fake-ip'] : ['+.office.example', entries[0]];
+      const dns = {'enhanced-mode': enhanced, 'fake-ip-filter': existing};
+      if (mode) dns['fake-ip-filter-mode'] = mode;
+      const result = plain(run({...input(), dns})).dns;
+      assert.equal(result['enhanced-mode'], enhanced);
+      assert.deepEqual(result['fake-ip-filter'].filter(value => entries.includes(value)),
+        eligible ? entries : existing.filter(value => entries.includes(value)));
+      if (mode === 'whitelist' || mode === 'rule') assert.deepEqual(result['fake-ip-filter'], existing);
+    }
+  }
+});
 test('bad input fails without partially enabling new settings', () => {
   const config = input();config.proxies.push({...config.proxies[0]});
   const before = plain(config);

@@ -91,7 +91,7 @@ class MergeTests(unittest.TestCase):
             for host in negative:
                 self.assertFalse(matches(host), host)
 
-    def test_standalone_matches_the_two_file_output(self):
+    def test_desktop_adds_sniffing_to_the_two_file_output(self):
         fixture = {'mode': 'rule', 'mixed-port': 7890,
                    'hosts': {'router.lan': '192.0.2.2'},
                    'proxies': [{'name': '日本 Test', 'type': 'ss', 'server': '192.0.2.1',
@@ -103,6 +103,9 @@ class MergeTests(unittest.TestCase):
             result = subprocess.run(['node', '-e', runner, str(ROOT/script)], input=json.dumps(config),
                                     text=True, encoding='utf-8', capture_output=True, timeout=10, check=True)
             outputs.append(json.loads(result.stdout))
+        self.assertEqual(outputs[1].pop('sniffer'), {
+            'enable': True, 'sniff': {'HTTP': {'ports': [80]}, 'TLS': {'ports': [443]},
+                                      'QUIC': {'ports': [443]}}})
         self.assertEqual(outputs[0], outputs[1])
 
 if __name__ == '__main__':

@@ -27,6 +27,10 @@ function compareProfiles(config,setup='') {
   assert.equal(mobile.profile['store-fake-ip'],true);
   mobile['unified-delay']=true;
   mobile['geo-update-interval']=24;
+  assert.equal(mobile.sniffer,undefined);
+  assert.deepEqual(desktop.sniffer,{enable:true,sniff:{
+    HTTP:{ports:[80]},TLS:{ports:[443]},QUIC:{ports:[443]}}});
+  delete desktop.sniffer;
   for(const group of mobile['proxy-groups']) {
     if(group.type==='select')continue;
     const global=['Auto','Fallback'].includes(group.name);
