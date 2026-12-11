@@ -50,8 +50,9 @@ class MergeTests(unittest.TestCase):
     def test_full_geodata_auto_updates_remain(self):
         self.assertTrue(self.config['geo-auto-update'])
         self.assertEqual(self.config['geo-update-interval'], 24)
-        self.assertTrue(self.config['geox-url']['geo-site'].endswith('/geosite.dat'))
-        self.assertNotIn('lite', self.config['geox-url']['geo-site'])
+        self.assertTrue(self.config['geox-url']['geoip'].endswith('/geoip.dat'))
+        self.assertTrue(self.config['geox-url']['geosite'].endswith('/geosite.dat'))
+        self.assertNotIn('lite', self.config['geox-url']['geosite'])
 
     def test_does_not_embed_nodes_hosts_or_secrets(self):
         for key in ['proxies', 'proxy-providers', 'hosts', 'secret', 'authentication']:

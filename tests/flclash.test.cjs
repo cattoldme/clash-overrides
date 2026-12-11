@@ -23,7 +23,8 @@ test('single file supplies DNS and full geodata without a companion YAML', () =>
   assert.equal(out.dns['listen'], '127.0.0.1:1053');
   assert.equal(out['geo-auto-update'], true);
   assert.equal(out['geo-update-interval'], 24);
-  assert(out['geox-url']['geo-site'].endsWith('/geosite.dat'));
+  assert(out['geox-url'].geoip.endsWith('/geoip.dat'));
+  assert(out['geox-url'].geosite.endsWith('/geosite.dat'));
   assert(out.dns.fallback.every(url => url.endsWith('#Proxies')));
   assert(out.rules.includes('RULE-SET,GlobalDomain,Proxies,no-resolve'));
 });
