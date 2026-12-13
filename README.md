@@ -4,7 +4,7 @@
 
 ## FlClash
 
-官方仓库 `https://github.com/chen08209/FlClash`
+官方仓库 `https://github.com/concord-net/FlClash`
 
 **选择一个 JS 脚本**，脚本已经包含基础配置。
 
@@ -16,15 +16,17 @@
 1. 导入机场订阅，确认原订阅可用。保存一份现有的扩展设置，方便恢复。
 2. 在 FlClash 的脚本管理页选择 **＋ → 从 URL 导入**，复制上面的脚本链接。也可下载 JS 后从本地导入。
 3. 打开订阅的 **扩展**，选择 **脚本** 模式，并选中刚导入的脚本。
-4. 首次使用先同步完整 GeoSite，再点 **立即应用**。切到规则模式，看到 `AI`、`Streaming`、`Manual` 等分组后，就可以选各组使用的出口。
+4. 点 **立即应用**，切到规则模式。看到 `AI`、`Streaming`、`Manual` 等分组后，按需选择各组出口。已有选择一般会保留。
 
-**GeoSite 缺分类时**，例如报 `list unext not found in GEOSITE.dat`，打开 **工具 → 资源 → 地理资源 → GEOSITE**，将下载地址改为下面的 MetaCubeX 完整 GeoSite 包。
+FlClash v0.9.5 自带的 GeoSite 可以加载这版脚本。U-NEXT、radiko 和 NHK 改用单独更新的 MetaCubeX 域名名单，首次下载前使用脚本附带的同源快照。成功读取本地缓存或远端更新后，以新名单为准。
+
+**建议同步完整 GeoSite**，以取得最新的 AI 和国内服务分类。不要选 `geosite-lite.dat`，它缺少多项必要分类。如果提示 `list … not found in GEOSITE.dat`，打开 **工具 → 资源 → 地理资源 → GEOSITE**，将地址设为：
 
 `https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat`
 
-保存后长按该项选 **同步**，等更新完成再应用订阅。精简包缺少部分分流需要的分类。GeoSite、机场订阅和脚本是三项独立更新。
+保存后长按该项选 **同步**，完成后重新应用订阅。GeoSite、机场订阅、脚本和独立规则集分别更新。如果仍提示 `list unext not found`，请先确认当前订阅绑定的是新版脚本。
 
-FlClash v0.9.3 资源页源码 `https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/lib/views/resources.dart#L507-L565`
+FlClash v0.9.5 资源页源码 `https://github.com/concord-net/FlClash/blob/v0.9.5/lib/views/resources.dart#L504-L560`
 
 <details>
 <summary>桌面版与手机版的设置差异</summary>
@@ -41,14 +43,14 @@ FlClash v0.9.3 资源页源码 `https://github.com/chen08209/FlClash/blob/be8473
 
 两版的分流规则和默认出口相同。手机版主要靠降低测速和更新频率减少后台工作，实际续航取决于设备和网络。启动时仍会做首次测速。
 
-FlClash v0.9.3 由客户端管理地理数据地址、自动更新周期、进程识别和保活。统一延迟、TCP 并发和地理数据加载器可被客户端选中的覆写项覆盖。切换脚本后，可在最终配置里核对这些值。
+FlClash v0.9.5 由客户端管理地理数据地址、自动更新周期、进程识别和保活。统一延迟、TCP 并发和地理数据加载器可被客户端选中的覆写项覆盖。切换脚本后，可在最终配置里核对这些值。
 
-FlClash 最终配置生成源码 `https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/lib/common/task.dart#L189-L280`
+FlClash 最终配置生成源码 `https://github.com/concord-net/FlClash/blob/v0.9.5/lib/common/task.dart#L235-L368`
 
 Windows 的 TUN 默认 `any:53` 已匹配进入 TUN 的 TCP 和 UDP 53 请求。Android 用独立的 VPN DNS 接管设置，实际效果需结合设备流量核对。DoH、DoT 及绕过 TUN 的流量在这个端口接管范围之外。
 
-- TCP/UDP 匹配源码 `https://github.com/chen08209/Clash.Meta/blob/024245dc72bc92f48237f865119afe0cd53ac9e6/listener/sing_tun/dns.go#L21-L40`
-- Android VPN 路径源码 `https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/core/tun/tun.go#L64-L98`
+- TCP/UDP 匹配源码 `https://github.com/chen08209/Clash.Meta/blob/fea29264f541cba170bb8b7dda84697aa1dbcc3b/listener/sing_tun/dns.go#L21-L40`
+- Android VPN 路径源码 `https://github.com/concord-net/FlClash/blob/v0.9.5/core/tun/tun.go#L62-L97`
 
 </details>
 
@@ -97,9 +99,9 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 | 日本 · Hulu 日版 | `hulu.jp`、`happyon.jp`、`hjholdings.jp` | `JP` | blackmatrix7 · `HuluJP` |
 | 日本 · Niconico（ニコニコ） | `nicovideo.jp`、`nicoseiga.jp`、`nicomanga.jp` | `JP` | blackmatrix7 · `Niconico` |
 | 日本 · TVer | `tver.jp`、`tver.co.jp`、`dogatch.jp` | `JP` | blackmatrix7 · `TVer` |
-| 日本 · U-NEXT | `unext.jp`、`unext.co.jp`、`nxtv.jp` | `JP` | MetaCubeX GeoSite · `unext` |
-| 日本 · radiko | `radiko.jp`、`radiko-cf.com`、`smartstream.ne.jp` | `JP` | MetaCubeX GeoSite · `radiko` |
-| 日本 · NHK | `nhk.jp`、`nhk.or.jp`、`nhkworld.jp` | `JP` | MetaCubeX GeoSite · `nhk` |
+| 日本 · U-NEXT | `unext.jp`、`unext.co.jp`、`nxtv.jp` | `JP` | MetaCubeX 规则集 · `unext` |
+| 日本 · radiko | `radiko.jp`、`radiko-cf.com`、`smartstream.ne.jp` | `JP` | MetaCubeX 规则集 · `radiko` |
+| 日本 · NHK | `nhk.jp`、`nhk.or.jp`、`nhkworld.jp` | `JP` | MetaCubeX 规则集 · `nhk` |
 | 日本 · DLsite | `dlsite.com`、`dlsite.jp`、`ci-en.net`、`chobit.cc` | `JP` | MetaCubeX GeoSite · `dlsite` |
 | 日本 · mora 音乐商店 | `mora.jp` 及其子域名 | `JP` | Hawaiine · `mora.yaml` |
 | 美国 · Hulu 美版 | `hulu.com`、`huluim.com`、`hulu.playback.edge.bamgrid.com`，以及名单里的 Android 进程名 `com.hulu.plus` | `US` | blackmatrix7 · `HuluUSA` |
@@ -118,7 +120,7 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 | Gemini、AI Studio 和 NotebookLM | `gemini.google.com`、`aistudio.google.com`、`notebooklm.google.com` | `AI → Proxies` | MetaCubeX GeoSite · `google-gemini` |
 | Claude / Anthropic | `claude.ai`、`claude.com`、`anthropic.com` | `AI → Proxies` | MetaCubeX GeoSite · `anthropic` |
 | Grok / xAI | `grok.com`、`x.ai` | `AI → Proxies` | MetaCubeX GeoSite · `xai` |
-| Microsoft 国内服务 | 微软分类里带国内标记的条目，例如 `windowsupdate.com` | `DIRECT` | MetaCubeX GeoSite · `microsoft@cn` |
+| Microsoft 国内服务 | 微软分类里带国内标记的条目，例如 `download.windowsupdate.com` 和 `ctldl.windowsupdate.com`；不是整个 `windowsupdate.com` | `DIRECT` | MetaCubeX GeoSite · `microsoft@cn` |
 | Apple 国内服务 | `apps.apple.com`、`appldnld.apple.com`、`cdn-cn1.apple-mapkit.com` 等国内可用条目 | `DIRECT` | MetaCubeX GeoSite · `apple-cn` |
 | 国内游戏服务 | `leagueoflegends.cn`、`nintendoswitch.cn`、`xboxlive.cn` 等标记为国内的游戏条目 | `DIRECT` | MetaCubeX GeoSite · `category-games@cn` |
 | YouTube | `youtube.com`、`youtu.be`、`googlevideo.com`、`ytimg.com` | `YouTube → Proxies` | MetaCubeX 规则集 · `youtube` |
@@ -133,9 +135,9 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 | Spotify | `spotify.com`、`spotifycdn.com`、`scdn.co` | `Spotify → Proxies` | blackmatrix7 · `Spotify` |
 | Telegram | `telegram.org`、`t.me`、`telegra.ph`，以及上游收录的 IP 网段 | `Telegram → Proxies` | blackmatrix7 · `Telegram` |
 | Google | `google.com`、`gmail.com`、`googleapis.com`、`gstatic.com` 等。Gemini 和 YouTube 已在前面单独匹配。 | `Google → Proxies` | blackmatrix7 · `Google` |
-| GitHub | `github.com`、`githubusercontent.com`、`githubassets.com` | `GitHub → Proxies` | blackmatrix7 · `GitHub` |
+| GitHub | GitHub 网站、仓库、容器镜像和 npm；另含 Actions 产物及 Copilot 附件的专用主机，例如 `productionresultssa0.blob.core.windows.net` 和 `copilotprodattachments.blob.core.windows.net`。这组先于 Microsoft，但不接管整个 Azure 存储域名。 | `GitHub → Proxies` | MetaCubeX · `github.yaml`，再匹配 blackmatrix7 · `GitHub` |
 | Bilibili | `bilibili.com`、`bilibili.tv`、`bilivideo.com`、`b23.tv` | `Bilibili → DIRECT` | blackmatrix7 · `BiliBili` |
-| 巴哈姆特 | `gamer.com.tw`、`bahamut.com.tw`、`bahamut.akamaized.net` | `Bahamut → TW`，缺 `TW` 用 `HK`，两个都缺时用 `Proxies` | blackmatrix7 · `Bahamut` |
+| 巴哈姆特 | `gamer.com.tw`、`bahamut.com.tw`、`bahamut.akamaized.net` 和 HiNet 的两个专用主机 `gamer-cds.cdn.hinet.net`、`gamer2-cds.cdn.hinet.net`。不再包含整个 `digicert.com`、`gvt1.com` 或 `hinet.net`。 | `Bahamut → TW`，缺 `TW` 用 `HK`，两个都缺时用 `Proxies` | MetaCubeX GeoSite · `bahamut` |
 | Microsoft 通用名单 | `microsoft.com`、`office.com`、`onedrive.com`、`xbox.com` 等剩余条目 | `Microsoft → DIRECT` | blackmatrix7 · `Microsoft` |
 | Apple 通用名单 | `apple.com`、`icloud.com`、`mzstatic.com` 等剩余条目。先匹配域名名单，再匹配关键词、IP、进程等其余条目。 | `Apple → DIRECT` | blackmatrix7 · `Apple_Domain.yaml`、`Apple.yaml` |
 | PayPal | `paypal.com`、`paypalobjects.com` | `PayPal → DIRECT` | blackmatrix7 · `PayPal` |
@@ -153,6 +155,22 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 | 剩余目标解析到内网 IP | 前面的规则都未命中时，内核可解析目标域名。先检查回环、私网等内置范围，再补查 `100.64.0.0/10`。 | `DIRECT` | Mihomo 内置 `GEOIP,lan`，加上本项目的共享地址段规则 |
 | 剩余目标属于中国 IP | 用目标 IP 查库，匹配 `GEOIP,CN` | `DIRECT` | 当前客户端加载的 GeoIP 库，本项目默认指定 MetaCubeX 的 `geoip.metadb` / `geoip.dat` |
 | 其余流量 | 前面均未匹配时，由 `MATCH` 兜底 | `Final → Proxies` | 本项目定义的 `Final` 分组 |
+
+### DNS 怎么选
+
+流量出口和 DNS 解析是两件事。需要内核查询真实地址时，先看订阅保留的具体域名策略和自定义例外，再按下表顺序匹配。国内 DoH 使用阿里和 DNSPod，经 `DIRECT`；境外 DoH 使用 Cloudflare 和 Google，经 `Proxies`，不是各应用单独选的地区组。
+
+| 顺序 | 匹配条件 | DNS |
+| --- | --- | --- |
+| 1 | 内网域名、`private` | 默认系统 DNS，保留具体内网 DNS 设置 |
+| 2 | `SteamWeb` 的商店和社区网页，包括 `images.steamusercontent.com` | 境外 DoH |
+| 3 | `SteamCN` 和 `GameDownload`，包括 EA、暴雪等共用 CDN 上的下载地址 | 国内 DoH，优先于 `gfw` |
+| 4 | ChatGPT、Gemini、Claude、Grok 对应的四个 GeoSite 分类 | 境外 DoH |
+| 5 | `cn`、`microsoft@cn`、`apple-cn`、`category-games@cn` | 国内 DoH |
+| 6 | `gfw`，以及 MetaCubeX 的 GitHub、YouTube、Netflix、Prime Video、Disney+、HBO、myTV SUPER、U-NEXT、radiko、NHK 独立域名集 | 境外 DoH，不先做一轮国内查询 |
+| 7 | 其余域名 | 常规解析先查国内，失败或结果触发过滤条件时才查境外。直连和节点服务器使用各自的国内解析设置。 |
+
+`Global` 通用名单不作为境外 DNS 的判断条件，避免把共享云服务一起带过去。Fake-IP 模式下，客户端拿到的虚拟地址不代表每次都向上游发起了解析。
 
 ### 默认选项和手动切换
 
@@ -173,6 +191,7 @@ v2.5.10 发布说明 `https://github.com/clash-verge-rev/clash-verge-rev/release
 
 - **怎么更新脚本？** FlClash 用脚本菜单里的 **同步**。Clash Verge Rev 重新获取同一版本的 YAML 和 JS，更新两个扩展。规则集则由客户端按周期从上游下载。
 - **为什么没看到分组？** 确认绑定到了正在使用的订阅，检查订阅是否由 `proxy-providers` 提供节点。应用时报重名或链式代理错误时，按错误信息处理节点重名或旧分组引用。
+- **日志提示 SteamWeb 或 SteamCN 是 Classical，是否加载失败？** 这条提示表示 DNS 只检查该名单里的域名，不会用 IP 或进程名做 DNS 匹配。它和下载失败、GeoSite 缺分类不是同一类问题。
 - **怎么恢复原订阅？** 在 FlClash 解绑当前脚本，或在 Clash Verge Rev 恢复该订阅的扩展备份，然后重新应用并检查出口选择。
 - **怎么自定义直连或代理？** 在 JS 顶部的 `CUSTOM_DIRECT_DOMAINS` 或 `CUSTOM_PROXY_DOMAINS` 填写域名后缀，比如 `example.com`。只填写域名。更具体的后缀优先，相同后缀同时填写时代理优先。内网域名也应保留对应的内网 DNS。
 - **图标和节点旗帜是怎么显示的？** 图标从仓库加载，缓存失效或图片不可用时客户端可能只显示首字母。TW 组与台湾节点旗帜显示为中国国旗，地区仍归入 TW。图标来源与许可见 `icons/README.md`。
@@ -197,7 +216,7 @@ python scripts/check_rule_scope.py --snapshot tests/fixtures
 
 ## 规则来源
 
-感谢维护这些名单的作者和社区。脚本使用原始规则集，GeoSite 分类则由客户端实际加载的 `geosite.dat` 匹配。表中的 GeoSite YAML 便于查看该分类下的常见域名。
+感谢维护这些名单的作者和社区。标注为 GeoSite 的分类由客户端加载的 `geosite.dat` 匹配，表中的 YAML 便于查阅；其余名单由规则集独立更新。日本三项首载快照的来源版本与校验值见 `tests/fixtures/reviewed-sources.json`。
 
 MetaCubeX 的仓库记录了汇编所用的社区项目，包括 v2fly 的域名名单和 Loyalsoldier 的 GeoIP 数据。
 
@@ -205,6 +224,8 @@ MetaCubeX 的仓库记录了汇编所用的社区项目，包括 v2fly 的域名
 - v2fly 域名名单 `https://github.com/v2fly/domain-list-community`
 - Loyalsoldier GeoIP 数据 `https://github.com/Loyalsoldier/geoip`
 - blackmatrix7 国内域名名单 `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMax/ChinaMax_Domain.yaml`
+- Mihomo DNS 策略说明 `https://wiki.metacubex.one/config/dns/`
+- Mihomo 规则集与首载兜底说明 `https://wiki.metacubex.one/config/rule-providers/`
 - Mihomo 路由规则说明 `https://wiki.metacubex.one/config/rules/`
 
 | 维护者 | 规则或数据库 | 原始地址 |
@@ -229,7 +250,7 @@ MetaCubeX 的仓库记录了汇编所用的社区项目，包括 v2fly 的域名
 | blackmatrix7 | `Apple.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.yaml` |
 | blackmatrix7 | `PayPal.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal.yaml` |
 | blackmatrix7 | `BiliBili.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BiliBili/BiliBili.yaml` |
-| blackmatrix7 | `Bahamut.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Bahamut/Bahamut.yaml` |
+| MetaCubeX GeoSite | `bahamut` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/bahamut.yaml` |
 | blackmatrix7 | `Steam.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Steam/Steam.yaml` |
 | blackmatrix7 | `SteamCN.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/SteamCN/SteamCN.yaml` |
 | blackmatrix7 | `Apple_Domain.yaml` | `https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple_Domain.yaml` |
@@ -239,15 +260,16 @@ MetaCubeX 的仓库记录了汇编所用的社区项目，包括 v2fly 的域名
 | MetaCubeX | `mytvsuper.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/mytvsuper.yaml` |
 | MetaCubeX | `disney.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/disney.yaml` |
 | MetaCubeX | `hbo.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/hbo.yaml` |
+| MetaCubeX | `github.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.yaml` |
 | MetaCubeX | `youtube.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.yaml` |
 | liandu2024 | `Crunchyroll.list` | `https://raw.githubusercontent.com/liandu2024/clash/main/list/Crunchyroll.list` |
 | Hawaiine | `mora.yaml` | `https://raw.githubusercontent.com/Hawaiine/mihomo-rules/main/ruleset/mora/mora.yaml` |
 | Sukka | `game-download.txt` | `https://ruleset.skk.moe/Clash/domainset/game-download.txt` |
 | caserangle | `steamstore.yaml` | `https://raw.githubusercontent.com/caserangle/clash-rule/main/steamstore.yaml` |
 | MetaCubeX GeoSite | `private` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.yaml` |
-| MetaCubeX GeoSite | `unext` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/unext.yaml` |
-| MetaCubeX GeoSite | `radiko` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/radiko.yaml` |
-| MetaCubeX GeoSite | `nhk` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/nhk.yaml` |
+| MetaCubeX | `unext.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/unext.yaml` |
+| MetaCubeX | `radiko.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/radiko.yaml` |
+| MetaCubeX | `nhk.yaml` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/nhk.yaml` |
 | MetaCubeX GeoSite | `dlsite` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/dlsite.yaml` |
 | MetaCubeX GeoSite | `openai` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.yaml` |
 | MetaCubeX GeoSite | `google-gemini` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google-gemini.yaml` |
@@ -256,6 +278,7 @@ MetaCubeX 的仓库记录了汇编所用的社区项目，包括 v2fly 的域名
 | MetaCubeX GeoSite | `microsoft@cn` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft%40cn.yaml` |
 | MetaCubeX GeoSite | `apple-cn` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.yaml` |
 | MetaCubeX GeoSite | `category-games@cn` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-games%40cn.yaml` |
+| MetaCubeX GeoSite | `gfw`（DNS） | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/gfw.yaml` |
 | MetaCubeX GeoSite | `cn` | `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.yaml` |
 | MetaCubeX GeoSite | `geosite.dat` | `https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat` |
 | MetaCubeX GeoIP | `geoip.metadb` | `https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb` |

@@ -1,7 +1,7 @@
 """Opt-in loopback regressions: set MIHOMO_BIN to an installed Mihomo executable.
 
 No real nodes, system proxy, TUN, public DNS or remote providers are used.
-DNS checks deliberately isolate ordinary policies from unrelated GEO selectors.
+DNS checks use local responders and isolate the tested policies from external GeoSite data.
 """
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -91,26 +91,37 @@ def base_config():
             'dns':{'enable':False},'tun':{'enable':False},'rules':['MATCH,REJECT']}
 
 
+@contextmanager
+def mock_resolvers():
+    servers=[]
+    threads=[]
+    try:
+        for last in [11,12,13]:
+            class Handler(socketserver.BaseRequestHandler):
+                def handle(self):
+                    data,sock=self.request
+                    answer=data[:2]+b'\x81\x80'+data[4:6]+b'\x00\x01\x00\x00\x00\x00'+data[12:]
+                    answer+=b'\xc0\x0c\x00\x01\x00\x01\x00\x00\x00\x3c\x00\x04'
+                    sock.sendto(answer+bytes([203,0,113,self.server.last]),self.client_address)
+            server=socketserver.UDPServer(('127.0.0.1',0),Handler)
+            server.last=last
+            thread=threading.Thread(target=server.serve_forever,args=(.05,),daemon=True)
+            thread.start()
+            servers.append(server)
+            threads.append(thread)
+        yield ['127.0.0.1:'+str(server.server_address[1]) for server in servers]
+    finally:
+        for server in servers:
+            server.shutdown()
+            server.server_close()
+        for thread in threads:
+            thread.join(timeout=2)
+
+
 @unittest.skipUnless(BIN,'Set MIHOMO_BIN for isolated native regressions')
 class KernelTests(unittest.TestCase):
     def test_private_dns_multi_keys_wildcards_and_root_child_precedence(self):
-        servers=[]
-        threads=[]
-        try:
-            for last in [11,12,13]:
-                class Handler(socketserver.BaseRequestHandler):
-                    def handle(self):
-                        data,sock=self.request
-                        answer=data[:2]+b'\x81\x80'+data[4:6]+b'\x00\x01\x00\x00\x00\x00'+data[12:]
-                        answer+=b'\xc0\x0c\x00\x01\x00\x01\x00\x00\x00\x3c\x00\x04'
-                        sock.sendto(answer+bytes([203,0,113,self.server.last]),self.client_address)
-                server=socketserver.UDPServer(('127.0.0.1',0),Handler)
-                server.last=last
-                thread=threading.Thread(target=server.serve_forever,daemon=True)
-                thread.start()
-                servers.append(server)
-                threads.append(thread)
-            private,public,other=['127.0.0.1:'+str(server.server_address[1]) for server in servers]
+        with mock_resolvers() as (private,public,other):
             policy={'corp.test,other.test':[private],'*.wild.test':[private],
                     '.dot.test':[private],'split.test':[private],'.split.test':[other],
                     'api.proxy.test':[private],'.lan':[private],'+.lan':[other],
@@ -141,12 +152,43 @@ class KernelTests(unittest.TestCase):
                             ('api.proxy.test',11),('nas.lan',13),('order.test',13),
                             ('child.order.test',13),('reverse.test',11),('child.reverse.test',13)]:
                             self.assertEqual(query(port,domain),'203.0.113.'+str(last),(script,domain))
-        finally:
-            for server in servers:
-                server.shutdown()
-                server.server_close()
-            for thread in threads:
-                thread.join(timeout=2)
+
+    def test_steam_dns_web_beats_download_and_download_beats_shared_cdn(self):
+        # Stand in for GeoSite with an inline suffix. Real upstream files aren't needed
+        # to exercise the core's policy order and classical/domain matchers.
+        with mock_resolvers() as (local,remote,other):
+            for script in SCRIPTS:
+                with self.subTest(script=script):
+                    config={'proxies':[{'name':'JP Test','type':'direct'}],'dns':{'enable':True}}
+                    out=transformed(script,config)
+                    dns=out['dns']
+                    port=free_port(socket.SOCK_DGRAM)
+                    native=base_config()
+                    providers={'SharedCDN':{'type':'inline','behavior':'domain','payload':['+.akamaihd.net']}}
+                    for name,entries in {
+                        'SteamWeb':['DOMAIN,images.steamusercontent.com'],
+                        'SteamCN':['DOMAIN-SUFFIX,steamusercontent.com'],
+                        'GameDownload':['blzddist1-a.akamaihd.net'],
+                    }.items():
+                        providers[name]={'type':'inline','behavior':out['rule-providers'][name]['behavior'],
+                                         'payload':entries}
+                    native['rule-providers']=providers
+                    policy={}
+                    for key,servers in dns['nameserver-policy'].items():
+                        if key=='geosite:gfw':
+                            key='rule-set:SharedCDN'
+                        elif key not in ['rule-set:SteamWeb','rule-set:SteamCN,GameDownload']:
+                            continue
+                        self.assertIn(servers,(dns['nameserver'],dns['fallback']))
+                        policy[key]=[local if servers==dns['nameserver'] else remote]
+                    native['dns']={'enable':True,'listen':'127.0.0.1:'+str(port),
+                        'enhanced-mode':'redir-host','use-hosts':False,'use-system-hosts':False,
+                        'nameserver':[other],'nameserver-policy':policy}
+                    with core(native) as (process,log):
+                        wait_until(lambda:query(port,'ready.test')=='203.0.113.13',process,log)
+                        for host,last in [('images.steamusercontent.com',12),('depot.steamusercontent.com',11),
+                                          ('blzddist1-a.akamaihd.net',11),('unrelated.akamaihd.net',12)]:
+                            self.assertEqual(query(port,host),'203.0.113.'+str(last),(script,host))
 
     def test_generated_health_checks_reject_503_and_mobile_avoids_second_head(self):
         class Handler(BaseHTTPRequestHandler):

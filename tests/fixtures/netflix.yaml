@@ -1,7 +1,4 @@
-# Source: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.yaml
-# Scope snapshot: 2026-10-18; runtime provider continues updating upstream.
 payload:
-    - netflix.com.edgesuite.net
     - +.fast.com
     - +.netflix.ca
     - +.netflix.com
@@ -25,3 +22,4 @@ payload:
     - +.netflixdnstest8.com
     - +.netflixdnstest9.com
     - +.netflixdnstest10.com
+    - +.netflix.com.edgesuite.net

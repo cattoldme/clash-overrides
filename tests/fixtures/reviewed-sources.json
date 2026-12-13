@@ -1,64 +1,104 @@
 {
-  "captured": "2026-10-18",
+  "captured": "2026-12-13",
   "repositories": {
-    "blackmatrix7/ios_rule_script": "7dd06b44f5093dd5404e1e5f3bca5452d97146ef",
-    "MetaCubeX/meta-rules-dat": "1852a7d214920d77c753293c49eb26a996e52081"
+    "blackmatrix7/ios_rule_script": "0b6897dc17e0c513d25449c935a9694818e32f0c",
+    "MetaCubeX/meta-rules-dat": "87817e7477e76c6f6ce55a6ea29c44ac0279fc1c"
   },
   "files": {
     "global-classical.yaml": {
-      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/7dd06b44f5093dd5404e1e5f3bca5452d97146ef/rule/Clash/Global/Global_Classical.yaml",
-      "sha256": "9e1c1c88ca6c65bfd6e479337eae009c0807a9e2a80ce9ac35de5e9b33f76ff2",
-      "count": 35190
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Clash/Global/Global_Classical.yaml",
+      "sha256": "20492aa7a2f18a44087330350ff3054bf7864b92054f3382105e47fd3ac62002",
+      "count": 35278
     },
     "global-domain.yaml": {
-      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/7dd06b44f5093dd5404e1e5f3bca5452d97146ef/rule/Clash/Global/Global_Domain.yaml",
-      "sha256": "fc0d83c9e9b191215023a5e3ec436f210194a8da3dec13b4d7d340d35fe4c8f6",
-      "count": 35034
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Clash/Global/Global_Domain.yaml",
+      "sha256": "32f7ed0e77ccf44a5419c898f8b494de5dd4d8812fab54452c0511f5f7af63b1",
+      "count": 35122
     },
     "global-residual.yaml": {
-      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/7dd06b44f5093dd5404e1e5f3bca5452d97146ef/rule/Clash/Global/Global.yaml",
-      "sha256": "b1f55da70a1a1210bb99c50c018deab878b58fcef0dcb57704c739d669213b1c",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Clash/Global/Global.yaml",
+      "sha256": "aba11d75fc3206a83b75bf5bd52f4e61912e5412782ac8b65a42805c745ebe77",
       "count": 156
     },
     "apple-classical.yaml": {
-      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/7dd06b44f5093dd5404e1e5f3bca5452d97146ef/rule/Clash/Apple/Apple_Classical.yaml",
-      "sha256": "d164ee32796b85a59e769ce48bd8f31ae2cbd792e45b05bf04c76883efa26899",
-      "count": 1593
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Clash/Apple/Apple_Classical.yaml",
+      "sha256": "635fa6c279ba3616e82a0334818fdeac99ac46c8d1a309490aefcce438cb6ea6",
+      "count": 1592
     },
     "apple-domain.yaml": {
-      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/7dd06b44f5093dd5404e1e5f3bca5452d97146ef/rule/Clash/Apple/Apple_Domain.yaml",
-      "sha256": "daa8877d68659d5c9a0ccc149bb19dee274104ddc6aa574fba0ec3084110cb2c",
-      "count": 1560
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Clash/Apple/Apple_Domain.yaml",
+      "sha256": "f07372bdefbf84855e80af5656e8a3b675693107f6620d0cca0db87796e5fea1",
+      "count": 1559
     },
     "apple-residual.yaml": {
-      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/7dd06b44f5093dd5404e1e5f3bca5452d97146ef/rule/Clash/Apple/Apple.yaml",
-      "sha256": "9f81f8e6ee8485d4553544d7dcefd6e4b2e9534f6306c7e4ee38427a20898de1",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Clash/Apple/Apple.yaml",
+      "sha256": "5baf78e9a4989a282797574de4d387132a67f8f8117aac6174baba920ad42e78",
       "count": 33
     },
     "disney.yaml": {
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/1852a7d214920d77c753293c49eb26a996e52081/geo/geosite/disney.yaml",
-      "sha256": "21fee1a588ef81d49cb45714f7efa4d85c05af2b315443f6d55a4fbab6168391",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/disney.yaml",
+      "sha256": "228d84391d452cf7a245b600eeef6927934159316bb13995ddfc451b748e8827",
       "count": 224
     },
     "hbo.yaml": {
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/1852a7d214920d77c753293c49eb26a996e52081/geo/geosite/hbo.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/hbo.yaml",
       "sha256": "cbc98f5511023616dd4d169012978b9dd13d218b7cae0eae85ab0f5266a47ff1",
       "count": 65
     },
     "youtube.yaml": {
-      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/1852a7d214920d77c753293c49eb26a996e52081/geo/geosite/youtube.yaml",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/youtube.yaml",
       "sha256": "ec32854438b8ad4e2f2f2ee0d578834c667f1d0cec4c82357e34629452d2fc5d",
       "count": 178
+    },
+    "netflix.yaml": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/netflix.yaml",
+      "sha256": "8df5a09035034ed72169f566ccc08779f30cebc2bf47681bf512fceef1296a68",
+      "count": 24
+    },
+    "primevideo.yaml": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/primevideo.yaml",
+      "sha256": "69e06a9273c19da61fc7fee1a026272f8d10e49928b5f06cfe7cf1917b848561",
+      "count": 24
+    },
+    "mytvsuper.yaml": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/mytvsuper.yaml",
+      "sha256": "07cfb8a1f061171a7250c66c7c1bef2b23695057475c54642066109b42e83527",
+      "count": 1
+    },
+    "github.yaml": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/github.yaml",
+      "sha256": "d13336c90dca1e73ab42da19c865e2e7f116d5288d061bc1bf9597fbc411d623",
+      "count": 66
+    },
+    "bahamut.yaml": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/bahamut.yaml",
+      "sha256": "1dd25fa3b132381fdc4e7c42ceef236afb4fe693adadd867a4829c02042e37b3",
+      "count": 5
+    },
+    "unext.yaml": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/unext.yaml",
+      "sha256": "7048368a79f1ac44cfc5ff34a2e3f3a7d8e95648cbcba94d438b6a322fbf50f8",
+      "count": 4
+    },
+    "radiko.yaml": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/radiko.yaml",
+      "sha256": "44bf633fe9679ab3cea34b7ecca37919a4d6bf133cf83a57293c1c9e9f06d641",
+      "count": 3
+    },
+    "nhk.yaml": {
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/87817e7477e76c6f6ce55a6ea29c44ac0279fc1c/geo/geosite/nhk.yaml",
+      "sha256": "1b8d174ccf9aaa4e8440709e48b89c13572e56ea32dc0eb7281c82f9edc2f6f5",
+      "count": 4
     }
   },
   "splits": {
     "Global": {
-      "count": 35190,
-      "canonical_sha256": "c21b08ae0389bdbfbcecb809adf31ea248196d7205493261b7a6a671d3aee07e"
+      "count": 35278,
+      "canonical_sha256": "732a53c808f99defc79cf23bbb0f7ec93f33b3d44bddc97a961ae08d29efdd0f"
     },
     "Apple": {
-      "count": 1593,
-      "canonical_sha256": "6d09f9b0192ead454858090c72d2974508b8a492f4cd4d61464b31f1bd06a6b6"
+      "count": 1592,
+      "canonical_sha256": "6e4d738decba0aa2571f5a7c95cad4e92ecbb24a4464c6699258741cdacb1b4d"
     }
   }
 }

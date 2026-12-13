@@ -11,6 +11,7 @@ const LOCAL_DNS = [
 ];
 const REMOTE_DNS = ["https://1.1.1.1/dns-query", "https://8.8.8.8/dns-query"];
 const AI_GEOSITES = ["openai", "google-gemini", "anthropic", "xai"];
+const DIRECT_GEOSITES = ["microsoft@cn", "apple-cn", "category-games@cn"];
 const LAN_DOMAINS = ["localhost", "lan", "local", "home.arpa", "internal", "localdomain"];
 const BT_PROCESSES = [
   "qbittorrent", "qbittorrent.exe", "qbittorrent-nox", "Transmission", "Transmission.exe",
@@ -73,18 +74,30 @@ const BLACKMATRIX7_RULESETS = [
   "Apple",
   "PayPal",
   "BiliBili",
-  "Bahamut",
   "Steam",
   "SteamCN",
 ];
+// 只放明确由代理组接管的域名集；同时用于路由和境外 DNS，不能混入直连名单。
+const PROXY_DOMAIN_RULESETS = [
+  ["Netflix", "netflix"], ["AmazonPrimeVideo", "primevideo"], ["myTVSUPER", "mytvsuper"],
+  ["Disney", "disney"], ["HBO", "hbo"], ["YouTube", "youtube"], ["GitHubDomain", "github"],
+  ["UNext", "unext"], ["Radiko", "radiko"], ["NHK", "nhk"],
+];
+// FlClash v0.9.5 内置库缺这三类。首次下载前使用对应 MetaCubeX YAML 的完整快照；
+// 内核成功载入缓存或远端名单后即替换，不把旧域名永久并入路由。
+const JAPAN_BOOTSTRAP = {
+  UNext: ["+.nxtv.jp", "+.unext-info.jp", "+.unext.jp", "+.unext.co.jp"],
+  Radiko: ["+.radiko-cf.com", "+.radiko.jp", "+.smartstream.ne.jp"],
+  NHK: ["+.nhk", "+.nhk.jp", "+.nhkworld.jp", "+.nhk.or.jp"],
+};
 const JAPAN_RULESETS = [
   "Abema",
   "DMM",
   "HuluJP",
   "Niconico",
   "TVer",
+  ...Object.keys(JAPAN_BOOTSTRAP),
 ];
-const JAPAN_GEOSITES = ["unext", "radiko", "nhk", "dlsite"];
 
 function buildRuleProviders(profile = DESKTOP_PROFILE) {
   const providers = {};
@@ -108,15 +121,15 @@ function buildRuleProviders(profile = DESKTOP_PROFILE) {
       interval: profile.ruleInterval, proxy: GROUP.Proxies,
     };
   }
-  // 域名名单避免将共享 AWS 区域、CDN 整个后缀归入流媒体。
-  for (const [name, category] of [["Netflix", "netflix"], ["AmazonPrimeVideo", "primevideo"],
-    ["myTVSUPER", "mytvsuper"], ["Disney", "disney"], ["HBO", "hbo"], ["YouTube", "youtube"]]) {
+  // 域名名单避免将共享 AWS 区域、Azure 存储或 CDN 整个后缀归入某个服务。
+  for (const [name, category] of PROXY_DOMAIN_RULESETS) {
     providers[name] = {
       type: "http", behavior: "domain", format: "yaml",
       url: `https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/${category}.yaml`,
       path: `./ruleset/metacubex/${category}.yaml`,
       interval: profile.ruleInterval, proxy: GROUP.Proxies,
     };
+    if (JAPAN_BOOTSTRAP[name]) providers[name].payload = JAPAN_BOOTSTRAP[name].slice();
   }
   providers.Crunchyroll = {
     type: "http", behavior: "classical", format: "text",
@@ -207,7 +220,8 @@ function ruleSet(name, target) {
   return `RULE-SET,${name},${target},no-resolve`;
 }
 
-function buildRules(japanTarget, regionTargets) {
+function buildRules(regionTargets) {
+  const japanTarget = regionTargets.JP || GROUP.Proxies;
   const localIPs = [
     "127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16",
     "100.64.0.0/10", "169.254.0.0/16", "224.0.0.0/4", "255.255.255.255/32",
@@ -219,11 +233,11 @@ function buildRules(japanTarget, regionTargets) {
     customRules(),
     BT_PROCESSES.map((name) => `PROCESS-NAME,${name},DIRECT`),
     // HuluUSA 上游也含日版接口，先固定到日本，防止误送美国。
-    [`DOMAIN-SUFFIX,prod.hjholdings.tv,${regionTargets.JP || GROUP.Proxies}`],
+    [`DOMAIN-SUFFIX,prod.hjholdings.tv,${japanTarget}`],
     JAPAN_RULESETS.map((name) => ruleSet(name, japanTarget)),
-    JAPAN_GEOSITES.map((name) => `GEOSITE,${name},${japanTarget}`),
+    [`GEOSITE,dlsite,${japanTarget}`],
     // 地区限定服务缺少对应节点时统一回退到总代理。
-    [ruleSet("Mora", regionTargets.JP || GROUP.Proxies),
+    [ruleSet("Mora", japanTarget),
       ruleSet("HuluUSA", regionTargets.US || GROUP.Proxies),
       ruleSet("Peacock", regionTargets.US || GROUP.Proxies),
       ruleSet("Pandora", regionTargets.US || GROUP.Proxies),
@@ -239,11 +253,9 @@ function buildRules(japanTarget, regionTargets) {
     ruleSet("SteamCN", "DIRECT"),
     ruleSet("GameDownload", "DIRECT"),
     // AI 仅使用四个平台的完整 MetaCubeX geosite 分类。
-  ], AI_GEOSITES.map((name) => `GEOSITE,${name},${GROUP.AI}`), [
-    // 地区国内服务/游戏 CDN 优先，不跟随整个平台的代理选择。
-    "GEOSITE,microsoft@cn,DIRECT",
-    "GEOSITE,apple-cn,DIRECT",
-    "GEOSITE,category-games@cn,DIRECT",
+    ...AI_GEOSITES.map((name) => `GEOSITE,${name},${GROUP.AI}`),
+    // 国内服务和游戏 CDN 不跟随整个平台切换出口。
+    ...DIRECT_GEOSITES.map((name) => `GEOSITE,${name},DIRECT`),
     ruleSet("YouTube", GROUP.YouTube),
     ruleSet("AmazonPrimeVideo", GROUP.Streaming),
     ruleSet("Netflix", GROUP.Streaming),
@@ -257,9 +269,12 @@ function buildRules(japanTarget, regionTargets) {
     ruleSet("Spotify", GROUP.Spotify),
     ruleSet("Telegram", GROUP.Telegram),
     ruleSet("Google", GROUP.Google),
+    // GitHub Actions / Copilot 的专用 Azure 主机先于 Microsoft 泛域名。
+    ruleSet("GitHubDomain", GROUP.GitHub),
     ruleSet("GitHub", GROUP.GitHub),
     ruleSet("BiliBili", GROUP.Bilibili),
-    ruleSet("Bahamut", GROUP.Bahamut),
+    // 仅匹配站点和专用 CDN，避免把 DigiCert、Google 下载和整个 HiNet 送到台湾。
+    `GEOSITE,bahamut,${GROUP.Bahamut}`,
     ruleSet("Microsoft", GROUP.Microsoft),
     ruleSet("AppleDomain", GROUP.Apple),
     ruleSet("Apple", GROUP.Apple),
@@ -341,10 +356,15 @@ function configureDns(config) {
   }
   // Mihomo 按策略段首次命中；具体域名与自定义例外必须排在分类之前。
   policy["geosite:private"] = ["system"];
+  // Steam 网页例外先于下载大后缀；游戏 CDN 先于 gfw 中的共享加速域名。
+  policy["rule-set:SteamWeb"] = remote;
+  policy["rule-set:SteamCN,GameDownload"] = local;
   for (const name of AI_GEOSITES) policy[`geosite:${name}`] = remote;
   policy["geosite:cn"] = local;
+  policy[`geosite:${DIRECT_GEOSITES.join(",")}`] = local;
   policy["geosite:gfw"] = remote;
-  policy["rule-set:SteamCN,GameDownload"] = local;
+  // 明确的境外服务不必先查国内再等 fallback；不扩大到包含共享后缀的 Global。
+  policy[`rule-set:${PROXY_DOMAIN_RULESETS.map(([name]) => name).join(",")}`] = remote;
   Object.assign(dns, {
     "respect-rules": false,
     "prefer-h3": false,
@@ -636,8 +656,7 @@ function transform(config, profile = DESKTOP_PROFILE) {
   retainDnsDependencies(config, dnsConfig.dns, groups, providers, snifferDependencies);
   config["proxy-groups"] = groups;
   config["rule-providers"] = providers;
-  // 缺少日本节点时改走总代理，避免引用不存在的地区组。
-  config.rules = buildRules(byCountryGroups.JP || GROUP.Proxies, byCountryGroups);
+  config.rules = buildRules(byCountryGroups);
   if (config.dns) config.dns = dnsConfig.dns;
   return config;
 }

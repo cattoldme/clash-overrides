@@ -1,5 +1,3 @@
-# Source: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/primevideo.yaml
-# Scope snapshot: 2026-10-18; runtime provider continues updating upstream.
 payload:
     - d1v5ir2lpwr8os.cloudfront.net
     - d22qjgkvxw22r6.cloudfront.net
@@ -21,6 +19,7 @@ payload:
     - +.primevideo.info
     - +.primevideo.org
     - +.primevideo.tv
+    - +.pv-cdn.net
     - +.prod.service.minerva.devices.a2z.com
     - +.amazonprimevideo.cn
     - +.amazonprimevideo.com.cn
