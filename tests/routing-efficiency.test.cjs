@@ -23,7 +23,12 @@ for(const script of ['clash-overrides.js','flclash-single.js','flclash-mobile.js
     const c=output(script);
     const github=c.rules.indexOf('RULE-SET,GitHubDomain,GitHub,no-resolve');
     assert(github>=0);
-    assert.equal(c.rules[github+1],'RULE-SET,GitHub,GitHub,no-resolve');
+    const residual=c.rules.indexOf('RULE-SET,GitHub,GitHub,no-resolve');
+    assert(residual>c.rules.indexOf('GEOSITE,cn,DIRECT'));
+    assert(residual<c.rules.indexOf('RULE-SET,GlobalDomain,Proxies,no-resolve'));
+    const domestic=c.rules.indexOf('GEOSITE,disney@cn,DIRECT');
+    assert(domestic>=0 && domestic<c.rules.indexOf('RULE-SET,Disney,Streaming,no-resolve'));
+    assert.deepEqual(c.dns['nameserver-policy']['geosite:disney@cn'],c.dns.nameserver);
     assert(github<c.rules.indexOf('RULE-SET,Microsoft,Microsoft,no-resolve'));
     assert(!c.rules.includes('GEOSITE,github,GitHub'),'bundled github includes all Azure Blob Storage');
     assert.equal(c['rule-providers'].GitHubDomain.behavior,'domain');
@@ -46,7 +51,7 @@ for(const script of ['clash-overrides.js','flclash-single.js','flclash-mobile.js
     assert(keys.indexOf(foreign)>keys.indexOf('geosite:cn'));
     assert.deepEqual(policy[foreign],dns.fallback);
     assert.deepEqual(new Set(foreign.slice(9).split(',')),new Set([
-      'GitHubDomain','YouTube','Netflix','AmazonPrimeVideo','Disney','HBO','myTVSUPER','UNext','Radiko','NHK']));
+      'TikTok','GitHubDomain','YouTube','Netflix','AmazonPrimeVideo','Disney','HBO','myTVSUPER','UNext','Radiko','NHK']));
     assert(!keys.some(k=>k.includes('Global')),'do not send generic CDN domains to the remote resolvers');
   });
   test(script+' checks HTTP 204 instead of counting error pages as healthy',()=>{
@@ -54,8 +59,8 @@ for(const script of ['clash-overrides.js','flclash-single.js','flclash-mobile.js
     assert(groups.length>0);
     for(const group of groups) {
       assert.equal(group['expected-status'],'204');
-      assert.equal(group.timeout,5000);
-      assert.equal(group['max-failed-times'],5);
+      assert.equal(group.timeout,script==='flclash-single.js'?3000:5000);
+      assert.equal(group['max-failed-times'],script==='clash-overrides.js'?5:3);
     }
   });
   test(script+' uses maintained domain sources for Disney HBO and YouTube',()=>{

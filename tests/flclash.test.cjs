@@ -23,7 +23,8 @@ test('single file supplies DNS and full geodata without a companion YAML', () =>
   assert.equal(out.dns['listen'], '127.0.0.1:1053');
   assert.equal(out['geo-auto-update'], true);
   assert.equal(out['geo-update-interval'], 24);
-  assert(out['geox-url'].geoip.endsWith('/geoip.dat'));
+  assert(!Object.hasOwn(out['geox-url'],'geoip'));
+  assert(out['geox-url'].mmdb.endsWith('/geoip.metadb'));
   assert(out['geox-url'].geosite.endsWith('/geosite.dat'));
   assert(out.dns.fallback.every(url => url.endsWith('#Proxies')));
   assert(out.rules.includes('RULE-SET,GlobalDomain,Proxies,no-resolve'));
@@ -34,9 +35,10 @@ test('keeps nodes, hosts and client switches while adding nested defaults', () =
     profile: {'tracing': false}};
   const original = plain(config);
   const out = plain(load()(config));
-  for (const key of ['proxies', 'hosts', 'mode', 'ipv6', 'mixed-port']) assert.deepEqual(out[key], original[key]);
+  for (const key of ['hosts', 'mode', 'ipv6', 'mixed-port']) assert.deepEqual(out[key], original[key]);
   for (const key of ['enable', 'stack', 'mtu']) assert.deepEqual(out.tun[key], original.tun[key]);
-  assert.equal(out.profile.tracing, false);
+  assert(!Object.hasOwn(out.profile,'tracing'));
+  assert.deepEqual(out['proxy-providers']['FlClash-JP'].payload,original.proxies);
   assert.equal(out.profile['store-fake-ip'], true);
   assert.deepEqual(config, original);
 });

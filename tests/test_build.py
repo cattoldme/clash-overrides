@@ -15,7 +15,7 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(target.resolve().parent,ROOT.resolve())
             (target/'scripts').mkdir()
             for filename in ['clash-overrides.js','clash-overrides-merge.yaml',
-                             'flclash-single.js','flclash-mobile.js','scripts/build_flclash.py']:
+                             'flclash-single.js','flclash-mobile.js','scripts/build_flclash.py','scripts/shared_probes.js']:
                 shutil.copyfile(ROOT/filename,target/filename)
             mobile=target/'flclash-mobile.js'
             mobile.write_text('// stale test import\n',encoding='utf-8')

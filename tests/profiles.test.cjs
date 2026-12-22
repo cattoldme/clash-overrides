@@ -25,6 +25,9 @@ function compareProfiles(config,setup='') {
   assert.equal(mobile['tcp-concurrent'],true);
   assert.equal(mobile['find-process-mode'],'strict');
   assert.equal(mobile.profile['store-fake-ip'],true);
+  assert.equal(desktop.dns['prefer-h3'],true);
+  assert.equal(mobile.dns['prefer-h3'],false);
+  mobile.dns['prefer-h3']=true;
   mobile['unified-delay']=true;
   mobile['geo-update-interval']=24;
   assert.equal(mobile.sniffer,undefined);
@@ -33,14 +36,25 @@ function compareProfiles(config,setup='') {
   delete desktop.sniffer;
   for(const group of mobile['proxy-groups']) {
     if(group.type==='select')continue;
-    const global=['Auto','Fallback'].includes(group.name);
-    assert.equal(group.interval,global?900:600);
+    assert.equal(group.type,group.name==='Fallback'?'fallback':'smart');
+    assert.equal(group.interval,900);
     assert.equal(group['expected-status'],'204');
     assert.equal(group.timeout,5000);
-    assert.equal(group['max-failed-times'],5);
+    assert.equal(group['max-failed-times'],3);
     assert.equal(group.lazy,true);
-    if(group.type==='url-test')assert.equal(group.tolerance,group.name==='Auto'?80:50);
-    group.interval=global?300:600;
+    if(group.type==='smart') {
+      assert.equal(group.tolerance,50);
+      group.tolerance=30;
+    }
+    group.interval=300;
+    group.timeout=3000;
+  }
+  for(const pool of Object.values(mobile['proxy-providers'] || {})) {
+    const check=pool['health-check'];
+    assert.equal(check.interval,900);
+    assert.equal(check.timeout,5000);
+    check.interval=300;
+    check.timeout=3000;
   }
   for(const [name,provider] of Object.entries(mobile['rule-providers'])) {
     if(provider.type==='inline')continue;
@@ -84,3 +98,22 @@ test('mobile skips unsupported inputs and rejects broken inputs without mutation
   assert.throws(()=>run(config),/重名/);
   assert.deepEqual(config,before);
 });
+
+for(const script of ['flclash-single.js','flclash-mobile.js']) {
+  test(script+' removes inert fields, retains supported settings and leaves source unchanged',()=>{
+    const original={...input(), 'clash-for-android':{'append-system-dns':false},
+      'geodata-loader':'standard','geox-url':{geoip:'legacy.dat'},
+      profile:{tracing:true,custom:'retained'},tun:{stack:'system'},
+      dns:{'prefer-h3':script.includes('mobile')}};
+    const config=plain(original),out=plain(load(script)(config));
+    assert.deepEqual(config,original);
+    assert(!Object.hasOwn(out,'clash-for-android'));
+    assert(!Object.hasOwn(out,'geodata-loader'));
+    assert(!Object.hasOwn(out['geox-url'],'geoip'));
+    assert.deepEqual(Object.keys(out['geox-url']).sort(),['asn','geosite','mmdb']);
+    assert.deepEqual(out.profile,{custom:'retained','store-selected':true,'store-fake-ip':true});
+    assert.equal(out.tun.stack,'system');
+    assert.equal(out.dns['prefer-h3'],!script.includes('mobile'));
+    assert(!Object.hasOwn(load(script)(input()).tun,'stack'));
+  });
+}

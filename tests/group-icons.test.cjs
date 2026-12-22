@@ -27,8 +27,11 @@ for (const script of ['clash-overrides.js','flclash-single.js','flclash-mobile.j
       assert(fs.existsSync(path.join(root, 'icons', group.name + '.png')), group.name);
     }
     const targets = new Set(names.concat(['DIRECT','REJECT'], out.proxies.map(node => node.name)));
-    for (const group of out['proxy-groups'])
-      for (const choice of group.proxies) assert(targets.has(choice), choice);
+    for (const group of out['proxy-groups']) {
+      assert(group.proxies?.length || group.use?.length);
+      for (const choice of group.proxies || []) assert(targets.has(choice), choice);
+      for (const pool of group.use || []) assert(out['proxy-providers'][pool].payload.length);
+    }
     for (const rule of out.rules) {
       const fields = rule.split(',');
       assert(targets.has(fields.at(-1) === 'no-resolve' ? fields.at(-2) : fields.at(-1)), rule);

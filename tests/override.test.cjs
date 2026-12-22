@@ -112,7 +112,7 @@ test('dedicated BT processes follow custom exceptions and precede all regional a
   assert(start>=0);
   assert.deepEqual(new Set(r.slice(start+1,start+3)),new Set([
     'DOMAIN-SUFFIX,nas.example,DIRECT','DOMAIN-SUFFIX,proxy.example,Proxies']));
-  const bt=r.filter(rule=>rule.startsWith('PROCESS-NAME,'));
+  const bt=r.filter(rule=>rule.startsWith('PROCESS-NAME,') && !rule.endsWith(',TikTok'));
   assert(bt.includes('PROCESS-NAME,qbittorrent.exe,DIRECT'));
   assert(bt.every(rule=>rule.endsWith(',DIRECT')));
   assert.deepEqual(r.slice(start+3,start+3+bt.length),bt);
@@ -246,8 +246,14 @@ for (const [service, name] of [['TikTok', 'TikTok'], ['Spotify', 'Spotify']]) {
       assert(c.rules.indexOf(rule)<c.rules.indexOf(fallback));
     assert(!c.rules.includes('RULE-SET,'+service+',Streaming,no-resolve'));
     const provider=c['rule-providers'][service];
-    assert.equal(provider.url,'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/'+service+'/'+service+'.yaml');
-    assert.equal(provider.behavior,'classical');
+    if(service==='TikTok') {
+      assert.equal(provider.url,'https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/tiktok.yaml');
+      assert.equal(provider.behavior,'domain');
+      assert(c.rules.includes('PROCESS-NAME,com.zhiliaoapp.musically,TikTok'));
+    } else {
+      assert.equal(provider.url,'https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/'+service+'/'+service+'.yaml');
+      assert.equal(provider.behavior,'classical');
+    }
     assert.equal(provider.interval,86400);
     assert.equal(c['proxy-groups'].find(g=>g.name==='Proxies').proxies[0],'Auto');
   });

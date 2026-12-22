@@ -63,7 +63,6 @@ const BLACKMATRIX7_RULESETS = [
   "Niconico",
   "TVer",
   "ParamountPlus",
-  "TikTok",
   "Spotify",
   "Telegram",
   "Google",
@@ -78,7 +77,7 @@ const BLACKMATRIX7_RULESETS = [
 // 只放明确由代理组接管的域名集；同时用于路由和境外 DNS，不能混入直连名单。
 const PROXY_DOMAIN_RULESETS = [
   ["Netflix", "netflix"], ["AmazonPrimeVideo", "primevideo"], ["myTVSUPER", "mytvsuper"],
-  ["Disney", "disney"], ["HBO", "hbo"], ["YouTube", "youtube"], ["GitHubDomain", "github"],
+  ["TikTok", "tiktok"], ["Disney", "disney"], ["HBO", "hbo"], ["YouTube", "youtube"], ["GitHubDomain", "github"],
   ["UNext", "unext"], ["Radiko", "radiko"], ["NHK", "nhk"],
 ];
 // FlClash v0.9.5 内置库缺这三类。首次下载前使用对应 MetaCubeX YAML 的完整快照；
@@ -204,10 +203,21 @@ function domainList(values) {
   })));
 }
 
+// LAN routes always win. Never install a contradictory remote DNS policy.
+function customProxyDomains() {
+  const domains = domainList(CUSTOM_PROXY_DOMAINS);
+  for (const domain of domains) {
+    if (LAN_DOMAINS.some(suffix => domain === suffix || domain.endsWith("." + suffix))) {
+      throw new Error(`内网域名 ${domain} 不能加入 CUSTOM_PROXY_DOMAINS，请移除该条目`);
+    }
+  }
+  return domains;
+}
+
 function customRules() {
   const targets = Object.create(null);
   for (const domain of domainList(CUSTOM_DIRECT_DOMAINS)) targets[domain] = "DIRECT";
-  for (const domain of domainList(CUSTOM_PROXY_DOMAINS)) targets[domain] = GROUP.Proxies;
+  for (const domain of customProxyDomains()) targets[domain] = GROUP.Proxies;
   // 与 DNS 后缀匹配一致：更具体的域名优先；相同域名代理优先。
   return Object.keys(targets).sort((a, b) => b.length - a.length || a.localeCompare(b))
     .map((domain) => `DOMAIN-SUFFIX,${domain},${targets[domain]}`);
@@ -257,6 +267,8 @@ function buildRules(regionTargets) {
     ruleSet("YouTube", GROUP.YouTube),
     ruleSet("AmazonPrimeVideo", GROUP.Streaming),
     ruleSet("Netflix", GROUP.Streaming),
+    // Disney 企业名单也包含上海乐园，先匹配上游标注的国内子集。
+    "GEOSITE,disney@cn,DIRECT",
     ruleSet("Disney", GROUP.Streaming),
     ruleSet("HBO", GROUP.Streaming),
     ruleSet("Crunchyroll", GROUP.Streaming),
@@ -264,12 +276,13 @@ function buildRules(regionTargets) {
     `DOMAIN,link.theplatform.com,${GROUP.Proxies}`,
     ruleSet("ParamountPlus", GROUP.Streaming),
     ruleSet("TikTok", GROUP.TikTok),
+    // 保留 blackmatrix7 TikTok 的 Android 包名匹配，不引入整份字节系域名表。
+    `PROCESS-NAME,com.zhiliaoapp.musically,${GROUP.TikTok}`,
     ruleSet("Spotify", GROUP.Spotify),
     ruleSet("Telegram", GROUP.Telegram),
     ruleSet("Google", GROUP.Google),
     // GitHub Actions / Copilot 的专用 Azure 主机先于 Microsoft 泛域名。
     ruleSet("GitHubDomain", GROUP.GitHub),
-    ruleSet("GitHub", GROUP.GitHub),
     ruleSet("BiliBili", GROUP.Bilibili),
     // 仅匹配站点和专用 CDN，避免把 DigiCert、Google 下载和整个 HiNet 送到台湾。
     `GEOSITE,bahamut,${GROUP.Bahamut}`,
@@ -281,6 +294,8 @@ function buildRules(regionTargets) {
     // 只把已知游戏下载域名直连，不把整个 Steam/aria2/FDM 进程强制直连。
     ruleSet("Steam", GROUP.Steam),
     "GEOSITE,cn,DIRECT",
+    // 仅作补充：上游包含 github 关键词，不能先于国内分类截获 HelloGitHub 等站点。
+    ruleSet("GitHub", GROUP.GitHub),
     ruleSet("GlobalDomain", GROUP.Proxies),
     ruleSet("Global", GROUP.Proxies),
     // 未分类域名此时才解析：先接住解析到内网的 NAS/自建域名，再判断中国 IP。
@@ -312,7 +327,7 @@ function dnsPolicyRank(pattern, domain) {
   return index < 0 ? rank + "3" : null;
 }
 
-function configureDns(config) {
+function configureDns(config, preferH3 = false) {
   const dns = config.dns;
   if (!dns || typeof dns !== "object" || Array.isArray(dns) || dns.enable === false) return;
   const local = LOCAL_DNS.slice();
@@ -347,7 +362,7 @@ function configureDns(config) {
   }
   // 只补未覆盖的节点；后插入的原策略保留根域/子域各自的 DNS。
   policy = Object.assign({}, direct, policy);
-  for (const domain of domainList(CUSTOM_PROXY_DOMAINS)) {
+  for (const domain of customProxyDomains()) {
     const key = `+.${domain}`;
     delete policy[key];
     policy[key] = remote;
@@ -358,6 +373,7 @@ function configureDns(config) {
   policy["rule-set:SteamWeb"] = remote;
   policy["rule-set:SteamCN,GameDownload"] = local;
   for (const name of AI_GEOSITES) policy[`geosite:${name}`] = remote;
+  policy["geosite:disney@cn"] = local;
   policy["geosite:cn"] = local;
   policy[`geosite:${DIRECT_GEOSITES.join(",")}`] = local;
   policy["geosite:gfw"] = remote;
@@ -365,7 +381,7 @@ function configureDns(config) {
   policy[`rule-set:${PROXY_DOMAIN_RULESETS.map(([name]) => name).join(",")}`] = remote;
   Object.assign(dns, {
     "respect-rules": false,
-    "prefer-h3": false,
+    "prefer-h3": preferH3,
     "default-nameserver": ["223.5.5.5", "119.29.29.29"],
     "nameserver": local,
     "proxy-server-nameserver": local,
@@ -519,6 +535,8 @@ function normalizeTaiwanFlags(config) {
   for (const entry of (copied.listeners || []).concat(Object.values(copied["rule-providers"] || {}))) {
     if (entry.proxy) entry.proxy = rename(entry.proxy);
   }
+  const tailscale = copied.mesh && copied.mesh.tailscale;
+  if (tailscale && tailscale["dialer-proxy"]) tailscale["dialer-proxy"] = rename(tailscale["dialer-proxy"]);
   if (copied.ntp && copied.ntp["dialer-proxy"]) copied.ntp["dialer-proxy"] = rename(copied.ntp["dialer-proxy"]);
   if (copied.tunnels) copied.tunnels = copied.tunnels.map(tunnel => {
     if (typeof tunnel !== "string") {
@@ -591,7 +609,7 @@ function transform(config, profile = DESKTOP_PROFILE) {
   if (!nodes.length) return config;
   // 在修改配置前校验手工规则，避免错误文本生成半成品配置。
   domainList(CUSTOM_DIRECT_DOMAINS);
-  domainList(CUSTOM_PROXY_DOMAINS);
+  customProxyDomains();
 
   const byCountryNodes = {};
   const byCountryGroups = {};
@@ -643,7 +661,7 @@ function transform(config, profile = DESKTOP_PROFILE) {
   const providers = buildRuleProviders(profile);
   const dnsConfig = { dns: config.dns && typeof config.dns === "object" && !Array.isArray(config.dns)
     ? Object.assign({}, config.dns) : config.dns };
-  configureDns(dnsConfig);
+  configureDns(dnsConfig, profile.preferH3);
   // 先检查保留字段的依赖，错误输入不能留下已修改一半的配置。
   const snifferDependencies = [];
   for (const field of ["force-domain", "skip-domain", "skip-src-address", "skip-dst-address"]) {

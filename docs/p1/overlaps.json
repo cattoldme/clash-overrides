@@ -1,0 +1,1042 @@
+{
+  "excluded": {
+    "IP-ASN": 5,
+    "GEOIP": 2,
+    "MATCH": 1,
+    "REGEX": 5
+  },
+  "overlaps": [
+    {
+      "first": "GEOSITE,private,DIRECT",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 4,
+      "examples": [
+        "hiwifi.com",
+        "local.adguard.org",
+        "router.asus.com",
+        "ts.net"
+      ]
+    },
+    {
+      "first": "DOMAIN-SUFFIX,prod.hjholdings.tv,JP",
+      "later": "RULE-SET,HuluUSA,US,no-resolve",
+      "count": 1,
+      "examples": [
+        "prod.hjholdings.tv"
+      ]
+    },
+    {
+      "first": "RULE-SET,Abema,JP,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 20,
+      "examples": [
+        "abema-tv.com",
+        "abema.io",
+        "abema.tv",
+        "abematv.akamaized.net",
+        "adx.promo"
+      ]
+    },
+    {
+      "first": "RULE-SET,Abema,JP,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 8,
+      "examples": [
+        "abema-tv.com",
+        "abema.io",
+        "abema.tv",
+        "abematv.akamaized.net",
+        "ds-linear-abematv.akamaized.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,DMM,JP,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 6,
+      "examples": [
+        "api-p.videomarket.jp",
+        "dmm-extension.com",
+        "dmm.co.jp",
+        "dmm.com",
+        "dmmapis.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,HuluJP,JP,no-resolve",
+      "later": "RULE-SET,Disney,Streaming,no-resolve",
+      "count": 1,
+      "examples": [
+        "hulu.jp"
+      ]
+    },
+    {
+      "first": "RULE-SET,HuluJP,JP,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 2,
+      "examples": [
+        "happyon.jp",
+        "hulu.jp"
+      ]
+    },
+    {
+      "first": "RULE-SET,Niconico,JP,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 9,
+      "examples": [
+        "dmc.nico",
+        "nicodic.jp",
+        "nicomanga.jp",
+        "niconico.com",
+        "nicoseiga.jp"
+      ]
+    },
+    {
+      "first": "RULE-SET,TVer,JP,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 6,
+      "examples": [
+        "dogatch.jp",
+        "edge.api.brightcove.com",
+        "gorin.jp",
+        "screens-lab.jp",
+        "tver.co.jp"
+      ]
+    },
+    {
+      "first": "RULE-SET,UNext,JP,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 4,
+      "examples": [
+        "nxtv.jp",
+        "unext-info.jp",
+        "unext.co.jp",
+        "unext.jp"
+      ]
+    },
+    {
+      "first": "RULE-SET,Radiko,JP,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 3,
+      "examples": [
+        "radiko-cf.com",
+        "radiko.jp",
+        "smartstream.ne.jp"
+      ]
+    },
+    {
+      "first": "RULE-SET,NHK,JP,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 3,
+      "examples": [
+        "nhk.jp",
+        "nhk.or.jp",
+        "nhkworld.jp"
+      ]
+    },
+    {
+      "first": "GEOSITE,dlsite,JP",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 10,
+      "examples": [
+        "chobit.cc",
+        "ci-en.jp",
+        "ci-en.net",
+        "dlaf.jp",
+        "dlsite.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,HuluUSA,US,no-resolve",
+      "later": "RULE-SET,Disney,Streaming,no-resolve",
+      "count": 47,
+      "examples": [
+        "112263.com",
+        "callhulu.com",
+        "findyourlimits.com",
+        "freehulu.com",
+        "hooloo.tv"
+      ]
+    },
+    {
+      "first": "RULE-SET,HuluUSA,US,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 48,
+      "examples": [
+        "112263.com",
+        "assetshuluimcom-a.akamaihd.net",
+        "callhulu.com",
+        "findyourlimits.com",
+        "freehulu.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,Peacock,US,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 1,
+      "examples": [
+        "peacocktv.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,Pandora,US,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 2,
+      "examples": [
+        "p-cdn.us",
+        "pandora.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,myTVSUPER,HK,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 1,
+      "examples": [
+        "mytvsuper.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,SteamWeb,Steam,no-resolve",
+      "later": "RULE-SET,SteamCN,DIRECT,no-resolve",
+      "count": 1,
+      "examples": [
+        "images.steamusercontent.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,SteamWeb,Steam,no-resolve",
+      "later": "GEOSITE,category-games@cn,DIRECT",
+      "count": 1,
+      "examples": [
+        "images.steamusercontent.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,SteamWeb,Steam,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 1,
+      "examples": [
+        "steamuserimages-a.akamaihd.net"
+      ]
+    },
+    {
+      "first": "DOMAIN,steamstore-a.akamaihd.net,Steam",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 1,
+      "examples": [
+        "steamstore-a.akamaihd.net"
+      ]
+    },
+    {
+      "first": "DOMAIN,steamcommunity-a.akamaihd.net,Steam",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 1,
+      "examples": [
+        "steamcommunity-a.akamaihd.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,SteamCN,DIRECT,no-resolve",
+      "later": "RULE-SET,Steam,Steam,no-resolve",
+      "count": 15,
+      "examples": [
+        "cdn-ali.content.steamchina.com",
+        "cdn-qc.content.steamchina.com",
+        "cdn-ws.content.steamchina.com",
+        "cm.steampowered.com",
+        "csgo.wmsj.cn"
+      ]
+    },
+    {
+      "first": "RULE-SET,GameDownload,DIRECT,no-resolve",
+      "later": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "count": 9,
+      "examples": [
+        "assets1.xboxlive.com",
+        "assets2.xboxlive.com",
+        "content.cdp.bethesda.net",
+        "download.cdp.bethesda.net",
+        "download.xbox.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,GameDownload,DIRECT,no-resolve",
+      "later": "RULE-SET,Steam,Steam,no-resolve",
+      "count": 10,
+      "examples": [
+        "content-origin.steampowered.com",
+        "content.steampowered.com",
+        "edge.steam-dns.top.comcast.net",
+        "steam.apac.qtlglb.com",
+        "steam.eca.qtlglb.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,GameDownload,DIRECT,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 41,
+      "examples": [
+        "assets1.xboxlive.com",
+        "assets2.xboxlive.com",
+        "blzddist1-a.akamaihd.net",
+        "blzddist2-a.akamaihd.net",
+        "blzddist3-a.akamaihd.net"
+      ]
+    },
+    {
+      "first": "GEOSITE,openai,AI",
+      "later": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "count": 5,
+      "examples": [
+        "openaiapi-site.azureedge.net",
+        "openaiassets.blob.core.windows.net",
+        "openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net",
+        "openaicomproductionae4b.blob.core.windows.net",
+        "production-openaicom-storage.azureedge.net"
+      ]
+    },
+    {
+      "first": "GEOSITE,openai,AI",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 19,
+      "examples": [
+        "chat.com",
+        "chatgpt.com",
+        "chatgpt.livekit.cloud",
+        "chatgpt.site",
+        "crixet.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,google-gemini,AI",
+      "later": "RULE-SET,Google,Google,no-resolve",
+      "count": 53,
+      "examples": [
+        "ai.google.dev",
+        "aicode.clients.google.com",
+        "aicode.clients6.google.com",
+        "aicode.googleapis.com",
+        "aida.googleapis.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,google-gemini,AI",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 46,
+      "examples": [
+        "ai.google.dev",
+        "ai.studio",
+        "aicode.clients.google.com",
+        "aicode.clients6.google.com",
+        "aicode.googleapis.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,google-gemini,AI",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 51,
+      "examples": [
+        "ai.google.dev",
+        "aicode.clients.google.com",
+        "aicode.clients6.google.com",
+        "aicode.googleapis.com",
+        "aida.googleapis.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,anthropic,AI",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 19,
+      "examples": [
+        "ant.dev",
+        "anthropic.com",
+        "anthropic.team",
+        "antspace.dev",
+        "chatbotclaude.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,xai,AI",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 4,
+      "examples": [
+        "grok.com",
+        "grok.x.com",
+        "grokipedia.com",
+        "x.ai"
+      ]
+    },
+    {
+      "first": "GEOSITE,microsoft@cn,DIRECT",
+      "later": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "count": 155,
+      "examples": [
+        "21vbc.com",
+        "21vbluecloud.com",
+        "21vbluecloud.net",
+        "aadrm.cn",
+        "aggresmart.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,microsoft@cn,DIRECT",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 53,
+      "examples": [
+        "azuremigrate.download.prss.microsoft.com",
+        "azuremigratetest.download.prss.microsoft.com",
+        "azurestackhub.download.prss.microsoft.com",
+        "azurestackhubuat.download.prss.microsoft.com",
+        "bj1.api.bing.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,apple-cn,DIRECT",
+      "later": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "count": 36,
+      "examples": [
+        "adcdownload.apple.com.akadns.net",
+        "bag-cdn.itunes-apple.com.akadns.net",
+        "cds.apple.com.akadns.net",
+        "cl1-cdn.origin-apple.com.akadns.net",
+        "cl2.apple.com.edgekey.net.globalredir.akadns.net"
+      ]
+    },
+    {
+      "first": "GEOSITE,apple-cn,DIRECT",
+      "later": "RULE-SET,AppleDomain,Apple,no-resolve",
+      "count": 165,
+      "examples": [
+        "a1.mzstatic.com",
+        "a2.mzstatic.com",
+        "a3.mzstatic.com",
+        "a4.mzstatic.com",
+        "a5.mzstatic.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,apple-cn,DIRECT",
+      "later": "RULE-SET,Apple,Apple,no-resolve",
+      "count": 40,
+      "examples": [
+        "adcdownload.apple.com.akadns.net",
+        "bag-cdn.itunes-apple.com.akadns.net",
+        "cds.apple.com.akadns.net",
+        "cl1-cdn.origin-apple.com.akadns.net",
+        "cl2.apple.com.edgekey.net.globalredir.akadns.net"
+      ]
+    },
+    {
+      "first": "GEOSITE,apple-cn,DIRECT",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 95,
+      "examples": [
+        "adcdownload.apple.com",
+        "amp-api-updates.apps.apple.com",
+        "amp-api.media.apple.com",
+        "appldnld.apple.com",
+        "apps.apple.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,apple-cn,DIRECT",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 1,
+      "examples": [
+        "dejavu.apple.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,category-games@cn,DIRECT",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 1,
+      "examples": [
+        "gog.qtlglb.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,YouTube,YouTube,no-resolve",
+      "later": "RULE-SET,Google,Google,no-resolve",
+      "count": 7,
+      "examples": [
+        "googlevideo.com",
+        "wide-youtube.l.google.com",
+        "youtube-ui.l.google.com",
+        "youtube.googleapis.com",
+        "youtubeembeddedplayer.googleapis.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,YouTube,YouTube,no-resolve",
+      "later": "GEOSITE,cn,DIRECT",
+      "count": 1,
+      "examples": [
+        "ggpht.cn"
+      ]
+    },
+    {
+      "first": "RULE-SET,YouTube,YouTube,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 176,
+      "examples": [
+        "ads.youtube.com",
+        "ggpht.com",
+        "googlevideo.com",
+        "wide-youtube.l.google.com",
+        "withyoutube.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,YouTube,YouTube,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 174,
+      "examples": [
+        "ads.youtube.com",
+        "googlevideo.com",
+        "wide-youtube.l.google.com",
+        "withyoutube.com",
+        "youtube"
+      ]
+    },
+    {
+      "first": "RULE-SET,AmazonPrimeVideo,Streaming,no-resolve",
+      "later": "GEOSITE,cn,DIRECT",
+      "count": 2,
+      "examples": [
+        "amazonprimevideo.cn",
+        "amazonprimevideo.com.cn"
+      ]
+    },
+    {
+      "first": "RULE-SET,AmazonPrimeVideo,Streaming,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 22,
+      "examples": [
+        "aiv-cdn.net",
+        "amazonprimevideos.com",
+        "amazonvideo.cc",
+        "amazonvideo.com",
+        "d1v5ir2lpwr8os.cloudfront.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,AmazonPrimeVideo,Streaming,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 10,
+      "examples": [
+        "amazonprimevideo.cn",
+        "amazonprimevideo.com.cn",
+        "amazonprimevideos.com",
+        "amazonvideo.cc",
+        "amazonvideo.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,Netflix,Streaming,no-resolve",
+      "later": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "count": 1,
+      "examples": [
+        "netflix.com.edgesuite.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Netflix,Streaming,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 24,
+      "examples": [
+        "fast.com",
+        "netflix.ca",
+        "netflix.com",
+        "netflix.com.edgesuite.net",
+        "netflix.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Disney,Streaming,no-resolve",
+      "later": "GEOSITE,cn,DIRECT",
+      "count": 1,
+      "examples": [
+        "shanghaidisneyresort.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,Disney,Streaming,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 175,
+      "examples": [
+        "20thcenturystudios.com",
+        "20thcenturystudios.com.au",
+        "20thcenturystudios.com.br",
+        "20thcenturystudios.jp",
+        "abc-studios.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,HBO,Streaming,no-resolve",
+      "later": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "count": 1,
+      "examples": [
+        "hbo.com.edgesuite.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,HBO,Streaming,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 64,
+      "examples": [
+        "beforeigners.com",
+        "brightline.tv",
+        "cinemax.com",
+        "discomax.com",
+        "elpionero.es"
+      ]
+    },
+    {
+      "first": "RULE-SET,Crunchyroll,Streaming,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 1,
+      "examples": [
+        "crunchyroll.com"
+      ]
+    },
+    {
+      "first": "DOMAIN,link.theplatform.com,Proxies",
+      "later": "RULE-SET,ParamountPlus,Streaming,no-resolve",
+      "count": 1,
+      "examples": [
+        "link.theplatform.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,ParamountPlus,Streaming,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 8,
+      "examples": [
+        "cbsaavideo.com",
+        "cbsi.com",
+        "cbsi.live.ott.irdeto.com",
+        "cbsivideo.com",
+        "cbsplaylistserver.aws.syncbak.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,TikTok,TikTok,no-resolve",
+      "later": "GEOSITE,cn,DIRECT",
+      "count": 3,
+      "examples": [
+        "tiktoknewaccount.com",
+        "tiktokrow-cdn.com",
+        "trae-api-sg.mchost.guru"
+      ]
+    },
+    {
+      "first": "RULE-SET,TikTok,TikTok,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 25,
+      "examples": [
+        "byteoversea.com",
+        "ibytedtos.com",
+        "ibyteimg.com",
+        "ipstatp.com",
+        "marscode.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,TikTok,TikTok,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 21,
+      "examples": [
+        "musical.ly",
+        "p16-tiktokcdn-com.akamaized.net",
+        "tiktok-minis.com",
+        "tiktok-row.net",
+        "tiktok.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,Spotify,Spotify,no-resolve",
+      "later": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "count": 1,
+      "examples": [
+        "spotify.com.edgesuite.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Spotify,Spotify,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 26,
+      "examples": [
+        "audio-ak-spotify-com.akamaized.net",
+        "audio4-ak-spotify-com.akamaized.net",
+        "byspotify.com",
+        "cdn-spotify-experiments.conductrics.com",
+        "heads-ak-spotify-com.akamaized.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Spotify,Spotify,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 25,
+      "examples": [
+        "audio-ak-spotify-com.akamaized.net",
+        "audio4-ak-spotify-com.akamaized.net",
+        "byspotify.com",
+        "cdn-spotify-experiments.conductrics.com",
+        "heads-ak-spotify-com.akamaized.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Telegram,Telegram,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 22,
+      "examples": [
+        "cdn-telegram.org",
+        "comments.app",
+        "contest.com",
+        "graph.org",
+        "legra.ph"
+      ]
+    },
+    {
+      "first": "RULE-SET,Telegram,Telegram,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 14,
+      "examples": [
+        "109.239.140.0",
+        "149.154.160.0",
+        "2001:67c:4e8::",
+        "2001:b28:f23c::",
+        "2001:b28:f23f::"
+      ]
+    },
+    {
+      "first": "RULE-SET,Google,Google,no-resolve",
+      "later": "RULE-SET,AppleDomain,Apple,no-resolve",
+      "count": 3,
+      "examples": [
+        "crashlytics.com",
+        "firebase-settings.crashlytics.com",
+        "update.crashlytics.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,Google,Google,no-resolve",
+      "later": "GEOSITE,cn,DIRECT",
+      "count": 13,
+      "examples": [
+        "265.com",
+        "g.cn",
+        "gkecnapps.cn",
+        "google.cn",
+        "google.ms"
+      ]
+    },
+    {
+      "first": "RULE-SET,Google,Google,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 687,
+      "examples": [
+        "0emm.com",
+        "1e100.net",
+        "1ucrs.com",
+        "2mdn-cn.net",
+        "2mdn.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Google,Google,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 374,
+      "examples": [
+        "173.194.0.0",
+        "1e100.net",
+        "74.125.0.0",
+        "9to5google.com",
+        "accounts.googlers.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,GitHubDomain,GitHub,no-resolve",
+      "later": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "count": 22,
+      "examples": [
+        "copilotprodattachments.blob.core.windows.net",
+        "production-copilot-host-westus.webpubsub.azure.com",
+        "productionresultssa0.blob.core.windows.net",
+        "productionresultssa1.blob.core.windows.net",
+        "productionresultssa10.blob.core.windows.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,GitHubDomain,GitHub,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 66,
+      "examples": [
+        "atom.io",
+        "cafe.github.com",
+        "collector.github.com",
+        "copilot-proxy.githubusercontent.com",
+        "copilot-telemetry-service.githubusercontent.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,GitHubDomain,GitHub,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 6,
+      "examples": [
+        "github-cloud.s3.amazonaws.com",
+        "github-production-release-asset-2e65be.s3.amazonaws.com",
+        "github-production-repository-file-5c1aeb.s3.amazonaws.com",
+        "github-production-repository-image-32fea6.s3.amazonaws.com",
+        "github-production-upload-manifest-file-7fdce7.s3.amazonaws.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,GitHub,GitHub,no-resolve",
+      "later": "GEOSITE,cn,DIRECT",
+      "count": 5,
+      "examples": [
+        "github-avatars.oss-cn-hongkong.aliyuncs.com",
+        "githubim.com",
+        "githubshare.com",
+        "hellogithub.com",
+        "kkgithub.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,GitHub,GitHub,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 5,
+      "examples": [
+        "github-atom-io-herokuapp-com.freetls.fastly.net",
+        "github-avatars.oss-cn-hongkong.aliyuncs.com",
+        "github1s.com",
+        "rawgit.com",
+        "rawgithub.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,BiliBili,Bilibili,no-resolve",
+      "later": "GEOSITE,cn,DIRECT",
+      "count": 115,
+      "examples": [
+        "0gr4uqmtt8y41hcjsgrzdrc31.ourdvsss.com",
+        "0gr4uqmtt8y41hcjsgrzdrc3s.ourdvsss.com",
+        "0gr4uqmtt8y41hcjsgrzdrc3z.ourdvsss.com",
+        "0gr4uqmtt8y41hcjsgrzdrctt.ourdvsss.com",
+        "0gr4uqmtt8y41hcjsgrzdrctu.ourdvsss.com"
+      ]
+    },
+    {
+      "first": "RULE-SET,BiliBili,Bilibili,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 4,
+      "examples": [
+        "p-bstarstatic.akamaized.net",
+        "upos-bstar-mirrorakam.akamaized.net",
+        "upos-bstar1-mirrorakam.akamaized.net",
+        "upos-hz-mirrorakam.akamaized.net"
+      ]
+    },
+    {
+      "first": "GEOSITE,bahamut,Bahamut",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 5,
+      "examples": [
+        "bahamut.akamaized.net",
+        "bahamut.com.tw",
+        "gamer-cds.cdn.hinet.net",
+        "gamer.com.tw",
+        "gamer2-cds.cdn.hinet.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "later": "RULE-SET,AppleDomain,Apple,no-resolve",
+      "count": 9,
+      "examples": [
+        "akadns.net",
+        "appldnld.apple.com.edgesuite.net",
+        "apple.com.akadns.net",
+        "configuration-lb.ls-apple.com.akadns.net",
+        "courier-push-apple.com.akadns.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "later": "RULE-SET,Apple,Apple,no-resolve",
+      "count": 5,
+      "examples": [
+        "apple.com.akadns.net",
+        "configuration-lb.ls-apple.com.akadns.net",
+        "courier-push-apple.com.akadns.net",
+        "push-apple.com.akadns.net",
+        "www-cdn.icloud.com.akadns.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "later": "GEOSITE,cn,DIRECT",
+      "count": 44,
+      "examples": [
+        "1drv.ms",
+        "51drv.com",
+        "aka.ms",
+        "appcenter.ms",
+        "aria.ms"
+      ]
+    },
+    {
+      "first": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 460,
+      "examples": [
+        "1drv.com",
+        "1drv.ms",
+        "a-msedge.net",
+        "a1158.g.akamai.net",
+        "a122.dscg3.akamai.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Microsoft,Microsoft,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 10,
+      "examples": [
+        "1drv.com",
+        "1drv.ms",
+        "51drv.com",
+        "firestonedrivestore.com",
+        "onedrive.co"
+      ]
+    },
+    {
+      "first": "RULE-SET,AppleDomain,Apple,no-resolve",
+      "later": "GEOSITE,cn,DIRECT",
+      "count": 96,
+      "examples": [
+        "aaplimg.com",
+        "app-store.wang",
+        "apple-appstore.cn",
+        "apple-dns.cn",
+        "apple-dns.com.cn"
+      ]
+    },
+    {
+      "first": "RULE-SET,AppleDomain,Apple,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 1476,
+      "examples": [
+        "100beatscheap.com",
+        "12diasdepresentesdeitunes.com",
+        "12diasderegalosdeitunes.cl",
+        "12diasderegalosdeitunes.co",
+        "12diasderegalosdeitunes.co.cr"
+      ]
+    },
+    {
+      "first": "RULE-SET,Apple,Apple,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 2,
+      "examples": [
+        "17.252.156.0",
+        "process:lookupviewservice"
+      ]
+    },
+    {
+      "first": "RULE-SET,PayPal,PayPal,no-resolve",
+      "later": "GEOSITE,cn,DIRECT",
+      "count": 12,
+      "examples": [
+        "anfutong.cn",
+        "anfutong.com.cn",
+        "beibao.cn",
+        "beibao.com.cn",
+        "paypal.com.cn"
+      ]
+    },
+    {
+      "first": "RULE-SET,PayPal,PayPal,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 233,
+      "examples": [
+        "account-paypal.info",
+        "account-paypal.net",
+        "account-paypal.org",
+        "accountpaypal.com",
+        "accountpaypal.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,PayPal,PayPal,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 167,
+      "examples": [
+        "account-paypal.info",
+        "account-paypal.net",
+        "account-paypal.org",
+        "accountpaypal.com",
+        "accountpaypal.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,PrivateTracker,DIRECT,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 24,
+      "examples": [
+        "avistaz.to",
+        "bittorrent.com",
+        "bt1.archive.org",
+        "bt2.archive.org",
+        "hdsky.me"
+      ]
+    },
+    {
+      "first": "RULE-SET,PrivateTracker,DIRECT,no-resolve",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 5,
+      "examples": [
+        "52.58.128.163",
+        "empornium.me",
+        "ijavtorrent.com",
+        "javtorrent.me",
+        "pornbits.net"
+      ]
+    },
+    {
+      "first": "RULE-SET,Steam,Steam,no-resolve",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 15,
+      "examples": [
+        "dota2.com",
+        "f3b7q2p3.ssl.hwcdn.net",
+        "fanatical.com",
+        "humblebundle.com",
+        "playartifact.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,cn,DIRECT",
+      "later": "RULE-SET,GlobalDomain,Proxies,no-resolve",
+      "count": 149,
+      "examples": [
+        "ae-ad-1.myhuaweicloud.com",
+        "ae.hao123.com",
+        "af-north-1.myhuaweicloud.com",
+        "amazonlumberyard.wang",
+        "ap-bangkok.myqcloud.com"
+      ]
+    },
+    {
+      "first": "GEOSITE,cn,DIRECT",
+      "later": "RULE-SET,Global,Proxies,no-resolve",
+      "count": 45,
+      "examples": [
+        "aftersale-amazon.com",
+        "amazonlumberyard.wang",
+        "awsamazonlab.com",
+        "awsonamazon.com",
+        "blogjava.net"
+      ]
+    }
+  ]
+}

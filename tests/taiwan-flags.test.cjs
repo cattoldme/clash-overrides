@@ -18,7 +18,7 @@ for (const script of ['clash-overrides.js','flclash-single.js','flclash-mobile.j
     const config={proxies:[node(old),{...node('Japan Test'),'dialer-proxy':old}],
       listeners:[{name:'entry',type:'mixed',proxy:old}],
       tunnels:[{proxy:old},'tcp,127.0.0.1:18082,example.com:443,'+old],
-      ntp:{'dialer-proxy':old},
+      ntp:{'dialer-proxy':old},mesh:{tailscale:{enable:true,'dialer-proxy':old}},
       'sub-rules':{entry:['DOMAIN,corp.example,'+old,'AND,((NETWORK,TCP),(DOMAIN,corp.example)),'+old,'MATCH,'+old]},
       sniffer:{'force-domain':['rule-set:Private']},
       'rule-providers':{Private:{type:'inline',behavior:'domain',payload:['corp.example'],proxy:old}},
@@ -36,6 +36,7 @@ for (const script of ['clash-overrides.js','flclash-single.js','flclash-mobile.j
     assert.equal(out.tunnels[0].proxy,renamed);
     assert(out.tunnels[1].endsWith(','+renamed));
     assert.equal(out.ntp['dialer-proxy'],renamed);
+    assert.equal(out.mesh.tailscale['dialer-proxy'],renamed);
     assert(out['sub-rules'].entry.every(rule=>rule.endsWith(','+renamed)));
     assert.equal(out['rule-providers'].Private.proxy,renamed);
     for (const server of out.dns['nameserver-policy']['corp.example'])
@@ -44,8 +45,10 @@ for (const script of ['clash-overrides.js','flclash-single.js','flclash-mobile.j
   });
   test(script+' keeps flag-only Taiwan nodes classified after repeated application',()=>{
     const main=load(script),out=plain(main({proxies:[node('🇹🇼 01')]}));
-    assert.equal(out.proxies[0].name,'🇨🇳 TW 01');
-    assert.deepEqual(out['proxy-groups'].find(group=>group.name==='TW').proxies,['🇨🇳 TW 01']);
+    const tw=out['proxy-groups'].find(group=>group.name==='TW');
+    const nodes=tw.use ? out['proxy-providers'][tw.use[0]].payload : out.proxies;
+    assert.equal(nodes[0].name,'🇨🇳 TW 01');
+    assert.deepEqual(tw.proxies || nodes.map(n=>n.name),['🇨🇳 TW 01']);
     assert.deepEqual(plain(main(plain(out))),out);
   });
   test(script+' rejects renaming collisions without changing the input',()=>{

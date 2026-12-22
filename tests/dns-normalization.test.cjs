@@ -149,3 +149,23 @@ for(const script of ['clash-overrides.js','flclash-single.js']) {
     });
   }
 }
+
+for (const script of ['clash-overrides.js','flclash-single.js','flclash-mobile.js']) {
+  test(script+' rejects local proxy overrides before changing either DNS or routes',()=>{
+    for(const domain of [' LAN ','NAS.Lan','x.y.local','home.arpa','x.home.arpa','localhost','x.internal','x.localdomain']) {
+      const c=input(), before=plain(c);
+      const run=load(script,'CUSTOM_PROXY_DOMAINS.push('+JSON.stringify(domain)+')');
+      assert.throws(()=>run(c),/内网域名.*CUSTOM_PROXY_DOMAINS/);
+      assert.deepEqual(c,before);
+    }
+    const run=load(script,'CUSTOM_PROXY_DOMAINS.push("notlan","lan.example");CUSTOM_DIRECT_DOMAINS.push("nas.lan")');
+    const c=input();
+    c.dns['nameserver-policy']={'+.lan':['192.168.1.53']};
+    const out=run(c);
+    assert.deepEqual(out.dns['nameserver-policy']['+.nas.lan'],['192.168.1.53']);
+    for(const domain of ['notlan','lan.example']) {
+      assert(out.rules.includes('DOMAIN-SUFFIX,'+domain+',Proxies'));
+      assert.deepEqual(out.dns['nameserver-policy']['+.'+domain],out.dns.fallback);
+    }
+  });
+}

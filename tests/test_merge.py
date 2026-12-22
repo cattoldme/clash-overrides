@@ -92,7 +92,7 @@ class MergeTests(unittest.TestCase):
             for host in negative:
                 self.assertFalse(matches(host), host)
 
-    def test_desktop_adds_sniffing_to_the_two_file_output(self):
+    def test_concord_and_verge_share_routes_and_effective_membership(self):
         fixture = {'mode': 'rule', 'mixed-port': 7890,
                    'hosts': {'router.lan': '192.0.2.2'},
                    'proxies': [{'name': '日本 Test', 'type': 'ss', 'server': '192.0.2.1',
@@ -107,7 +107,28 @@ class MergeTests(unittest.TestCase):
         self.assertEqual(outputs[1].pop('sniffer'), {
             'enable': True, 'sniff': {'HTTP': {'ports': [80]}, 'TLS': {'ports': [443]},
                                       'QUIC': {'ports': [443]}}})
-        self.assertEqual(outputs[0], outputs[1])
+        verge, desktop = outputs
+        self.assertFalse(verge['dns']['prefer-h3'])
+        self.assertTrue(desktop['dns']['prefer-h3'])
+        self.assertIn('geodata-loader', verge)
+        self.assertIn('geoip', verge['geox-url'])
+        self.assertNotIn('geodata-loader', desktop)
+        self.assertNotIn('geoip', desktop['geox-url'])
+        self.assertNotIn('proxy-providers', verge)
+        self.assertEqual(desktop['proxy-providers']['FlClash-JP']['payload'], verge['proxies'])
+        self.assertEqual(desktop['proxies'], verge['proxies'])
+        for old, new in zip(verge['proxy-groups'], desktop['proxy-groups'], strict=True):
+            if old['type'] == 'select':
+                self.assertEqual(old, new)
+                continue
+            self.assertEqual(old['name'], new['name'])
+            self.assertEqual(new['type'], 'smart' if old['type']=='url-test' else 'fallback')
+            self.assertEqual(old['proxies'], [node['name'] for pool in new['use']
+                             for node in desktop['proxy-providers'][pool]['payload']])
+        for key in ['rules','rule-providers','mode','mixed-port','hosts','tun','profile']:
+            self.assertEqual(verge[key], desktop[key])
+        for key in ['nameserver-policy','nameserver','direct-nameserver','fallback']:
+            self.assertEqual(verge['dns'][key], desktop['dns'][key])
 
 if __name__ == '__main__':
     unittest.main()

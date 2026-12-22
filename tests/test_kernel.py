@@ -213,8 +213,15 @@ class KernelTests(unittest.TestCase):
                         out=transformed(script,{'proxies':[{'name':'HK Test','type':'direct'}]})
                         native=base_config()
                         native['unified-delay']=out['unified-delay']
-                        native['proxies']=out['proxies']
-                        groups=[group for group in out['proxy-groups'] if group['type']!='select']
+                        # Mihomo cannot run Concord Smart. Test the same probe contract
+                        # on the static Verge group graph, with each profile's delay mode.
+                        static=transformed('clash-overrides.js',{'proxies':[{'name':'HK Test','type':'direct'}]})
+                        native['proxies']=static['proxies']
+                        groups=[group for group in static['proxy-groups'] if group['type']!='select']
+                        for group in groups:
+                            actual=next(g for g in out['proxy-groups'] if g['name']==group['name'])
+                            for key in ('expected-status','timeout','max-failed-times','lazy','interval'):
+                                group[key]=actual[key]
                         for group in groups:
                             group['url']='http://127.0.0.1:'+str(server.server_port)+'/probe'
                         native['proxy-groups']=groups

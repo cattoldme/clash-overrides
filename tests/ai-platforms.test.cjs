@@ -27,7 +27,10 @@ for(const script of ['clash-overrides.js','flclash-single.js']) {
         assert.deepEqual(manual.proxies,other.length?other:['REJECT'],'mask '+mask);
         for(const [name,group] of [['香港','HK'],['日本','JP'],['新加坡','SG'],['美国','US'],['台湾','TW']]) {
           const region=c['proxy-groups'].find(item=>item.name===group);
-          if(regional.includes(name))assert.deepEqual(region.proxies,[name]);
+          if(regional.includes(name)) {
+            const members=region.proxies || region.use.flatMap(k=>c['proxy-providers'][k].payload.map(n=>n.name));
+            assert.deepEqual(members,[name]);
+          }
           else assert.equal(region,undefined);
         }
       }
